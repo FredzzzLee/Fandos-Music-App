@@ -1,0 +1,18 @@
+[package]
+name = "fandos-shazam"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[lib]
+name = "fandos_shazam"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+
+[dependencies]
+uniffi = { version = "0.28", features = ["cli"] }
+crc32fast = "1"
+base64 = "0.22"

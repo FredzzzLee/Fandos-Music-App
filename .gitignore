@@ -1,0 +1,154 @@
+# ==============================================================================
+# Android / Gradle / Kotlin Build Artifacts
+# ==============================================================================
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+bin/
+gen/
+out/
+proguard/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+**/.cxx/
+
+app/release/
+output-metadata.json
+
+# Local SDK and machine-specific Gradle config
+local.properties
+
+# ==============================================================================
+# Rust / Cargo / Native Binaries
+# ==============================================================================
+rust/target/
+**/target/
+*.so
+*.a
+*.dylib
+*.dll
+*.rlib
+*.rmeta
+*.bin
+*.o
+
+# Core dumps (preserve the :core Gradle module directory)
+core
+core.*
+!/core/
+
+# ==============================================================================
+# Signing Keys, Secrets & Local Environment Files
+# ==============================================================================
+*.jks
+*.keystore
+app/keystore/
+.env
+.env.*
+*.env
+google-services.json
+DataServer.txt
+ArchiveTuneKoiverseServer.txt
+
+# ==============================================================================
+# Node.js / Web Tooling
+# ==============================================================================
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node server (legacy/optional)
+/server/node_modules/
+/server/data/
+/server/.env
+/server/package-lock.json
+
+# ==============================================================================
+# AI Agents, Assistant Configs & Local Skills
+# ==============================================================================
+.agents/
+.agent/
+.claude/
+.cursor/
+.codex/
+.codexignore
+.gemini/
+.trae/
+.qodo/
+.openclaw/
+.worktrees/
+/skills/
+/AGENTS.md
+/CLAUDE.md
+/SOUL.md
+/.github/copilot-instructions.md
+
+# ==============================================================================
+# IDEs & Editors
+# ==============================================================================
+*.iml
+.idea/
+.vscode/
+vcs.xml
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# Logs, Lint, Fastlane & Miscellaneous Tooling
+# ==============================================================================
+*.log
+*.tmp
+*.bak
+
+# Lint artifacts
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+
+# Fastlane generated outputs
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+
+# Freeline
+freeline.py
+freeline/
+freeline_project_description.json
+
+# Python cache & helper scratch scripts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+/string_cleaner.py
+/android_resource_cleaner.py
+/duplicate_checker.py
+/module-providers
+
+# ==============================================================================
+# OS Junk & Local Scratch Files
+# ==============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+/div
+/div.blyrics--active
+/kewarganegaraan-video/

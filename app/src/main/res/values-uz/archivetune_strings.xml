@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_songs_scan_included_folders_desc">Faqat ushbu yo\'llarga mos keladigan papkalardagi qo\'shiqlarni skanerlash</string>
+    <string name="local_songs_scan_included_folders_empty">Barcha papkalar kiritilgan</string>
+    <string name="local_songs_scan_included_folders_add">Papkani kiritish</string>
+    <string name="about_lead_developer_bio">Salom! Mening ismim Fredericko Misael Alfando, meni Fando deb chaqirishingiz mumkin. Men Satya Wacana Christian University Axborot texnologiyalari fakultetida Informatika muhandisligi yo\'nalishi talabasiman. Hozirda veb-saytlar yoki ilovalar kabi tizimlarni yaratishni o\'rganmoqdaman hamda zamonaviy interfeys dizayni va dasturiy ta\'minot ishlab chiqishni o\'rganib bormoqdaman.</string>
+</resources>

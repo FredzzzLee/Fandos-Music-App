@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lrclib",
+    "crates/shazam",
+    "crates/lyrics_parser",
+    "crates/net",
+]
+
+[profile.release]
+lto = "thin"
+opt-level = "z"
+strip = "symbols"
+codegen-units = 1

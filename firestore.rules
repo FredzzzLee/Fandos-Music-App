@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Fando's Music user profile, library sync, and cross-platform listening stats
+    match /users/{email} {
+      allow read, write: if isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email == email;
+    }
+
+    // Listen Together online rooms & subcollections
+    match /together_rooms/{roomCode} {
+      allow read, write: if isSignedIn();
+
+      match /{subcollection=**} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // Fando's Music Blend playlists (max 5 participants per Blend)
+    match /blends/{blendCode} {
+      // Any signed-in user can look up a Blend by its 6-char invite code or query their own Blends
+      allow read: if isSignedIn();
+
+      // Create: creator must be signed in, be in memberUids, and respect max 5 participants
+      allow create: if isSignedIn()
+        && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() >= 1
+        && request.resource.data.memberUids.size() <= 5
+        && request.auth.uid in request.resource.data.memberUids;
+
+      // Update (join, daily refresh, or leave):
+      // - Existing members can refresh or leave (remaining 1..5)
+      // - New user can join only if total participants <= 5 and their uid is in the updated memberUids
+      allow update: if isSignedIn()
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() >= 1
+        && request.resource.data.memberUids.size() <= 5
+        && (
+          request.auth.uid in resource.data.memberUids
+          || request.auth.uid in request.resource.data.memberUids
+        );
+
+      // Delete: allowed when the last remaining member leaves the Blend
+      allow delete: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids;
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+    global:
+        Java_com_fandos_music_playback_bitperfect_*;
+    local: *;
+};
