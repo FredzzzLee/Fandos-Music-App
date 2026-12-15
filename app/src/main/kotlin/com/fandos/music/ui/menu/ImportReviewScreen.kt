@@ -586,4 +586,4 @@ private val ImportSource.statusColor: Color
         }
 
 private val Song.artistText: String
-    get() = artists.joinToString(" · ") { it.name }.ifBlank { "—" }
+    get() = artists.joinToString(" · ") { it.name }.ifBlank { "-" }

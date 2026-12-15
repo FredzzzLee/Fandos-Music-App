@@ -1,8 +1,8 @@
 /*
- * Fando's Music — 1080x1920 Shareable Card Generators
+ * Fando's Music - 1080x1920 Shareable Card Generators
  * Includes:
- *  1. Sound Capsule (monthly) with iOS 26 light-frosted Liquid Glass panel & fandomusic.web.app footer
- *  2. All-Time Wrapped 2026 (6 themes) with iOS 26 light-frosted Liquid Glass panel & fandomusic.web.app footer
+ *  1. Sound Capsule (monthly) clean dark card & fandomusic.web.app footer
+ *  2. All-Time Wrapped (6 themes) clean themed card & fandomusic.web.app footer
  *  3. Song Share Card (Classic White exact Web ShareModal match + iOS 26 Liquid Glass toggle)
  *  4. Lyrics Share Card (exact Web ShareModal frosted Liquid Glass layout over saturated album bokeh)
  */
@@ -148,52 +148,15 @@ object FandoShareCardGenerators {
                 canvas.drawRect(0f, imageHeight - 170f, WIDTH.toFloat(), imageHeight, fadePaint)
             }
 
-            // 3. Dominant accent color + subtle iOS 26 soft bokeh glow behind the rankings glass card
+            // 3. Dominant accent color strip right beneath the artist cover
             val dominantColor = extractDominantColor(coverBitmap) ?: Color.parseColor("#A855F7")
             canvas.drawRect(0f, imageHeight, WIDTH.toFloat(), imageHeight + 10f, Paint().apply { color = dominantColor })
 
-            val domR = Color.red(dominantColor)
-            val domG = Color.green(dominantColor)
-            val domB = Color.blue(dominantColor)
-            // Soft, natural bokeh blobs (no loud neon stripes) so the iOS 26 glass rim catches subtle diffused color
-            canvas.drawCircle(
-                WIDTH * 0.22f,
-                imageHeight + 540f,
-                420f,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    shader =
-                        RadialGradient(
-                            WIDTH * 0.22f,
-                            imageHeight + 540f,
-                            420f,
-                            Color.argb(66, domR, domG, domB),
-                            Color.TRANSPARENT,
-                            Shader.TileMode.CLAMP,
-                        )
-                },
-            )
-            canvas.drawCircle(
-                WIDTH * 0.80f,
-                imageHeight + 700f,
-                460f,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    shader =
-                        RadialGradient(
-                            WIDTH * 0.80f,
-                            imageHeight + 700f,
-                            460f,
-                            Color.argb(54, 124, 77, 255),
-                            Color.TRANSPARENT,
-                            Shader.TileMode.CLAMP,
-                        )
-                },
-            )
-
             val padding = 72f
             val contentX = padding
-            var currentY = imageHeight + 88f
+            var currentY = imageHeight + 76f
 
-            // Header Date (top right)
+            // Header Date (top right, separated cleanly above the title so they never overlap)
             val datePaint =
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = Color.argb(175, 255, 255, 255)
@@ -202,42 +165,37 @@ object FandoShareCardGenerators {
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
                 }
             val genDate = LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US))
-            canvas.drawText(genDate, WIDTH - padding, currentY + 12f, datePaint)
+            canvas.drawText(genDate, WIDTH - padding, currentY, datePaint)
 
             // Title: "My [Month] Sound\nCapsule"
-            currentY += 38f
+            currentY += 102f
+            val maxTitleWidth = WIDTH - padding * 2f
+            val titleLine1 = "My ${data.monthName} Sound"
             val titlePaint =
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = Color.WHITE
                     textSize = 84f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
                 }
-            canvas.drawText("My ${data.monthName} Sound", contentX, currentY, titlePaint)
-            canvas.drawText("Capsule", contentX, currentY + 96f, titlePaint)
+            val measuredLine1 = titlePaint.measureText(titleLine1)
+            if (measuredLine1 > maxTitleWidth) {
+                titlePaint.textSize = (84f * (maxTitleWidth / measuredLine1)).coerceAtLeast(56f)
+            }
+            val titleLineHeight = titlePaint.textSize * 1.14f
+            canvas.drawText(titleLine1, contentX, currentY, titlePaint)
+            canvas.drawText("Capsule", contentX, currentY + titleLineHeight, titlePaint)
 
-            // Refined iOS 26 light-frosted smoked Liquid Glass panel
-            currentY += 156f
-            val panelRect = RectF(padding - 16f, currentY, WIDTH - padding + 16f, currentY + 468f)
-            drawIos26LiquidGlassPanel(
-                sourceBitmap = bitmap,
-                canvas = canvas,
-                rect = panelRect,
-                cornerRadius = 46f,
-                isDarkGlass = true,
-            )
-
-            // High-contrast Top Artists & Top Songs inside glass panel
-            currentY += 74f
-            val leftColX = contentX + 12f
+            // Clean Top Artists & Top Songs section (no Liquid Glass panel or background orbs)
+            currentY += titleLineHeight + 92f
+            val leftColX = contentX
             val rightColX = WIDTH / 2f + 22f
-            val maxColWidth = WIDTH / 2f - padding - 46f
+            val maxColWidth = WIDTH / 2f - padding - 34f
 
             val headerPaint =
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = Color.WHITE
                     textSize = 42f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                    setShadowLayer(8f, 0f, 3f, Color.argb(120, 0, 0, 0))
                 }
             canvas.drawText("Top artists", leftColX, currentY, headerPaint)
             canvas.drawText("Top songs", rightColX, currentY, headerPaint)
@@ -245,10 +203,9 @@ object FandoShareCardGenerators {
             currentY += 72f
             val itemPaint =
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = Color.argb(245, 255, 255, 255)
+                    color = Color.argb(235, 255, 255, 255)
                     textSize = 37f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-                    setShadowLayer(6f, 0f, 2f, Color.argb(115, 0, 0, 0))
                 }
             for (i in 0 until 5) {
                 val y = currentY + i * 66f
@@ -261,7 +218,7 @@ object FandoShareCardGenerators {
             }
 
             // Time Listened
-            currentY = panelRect.bottom + 84f
+            currentY += 5 * 66f + 64f
             canvas.drawText("Time listened", contentX, currentY, headerPaint)
 
             currentY += 88f
@@ -330,35 +287,22 @@ object FandoShareCardGenerators {
                 )
             }
 
-            // 4. Refined iOS 26 Light-Frosted Liquid Glass Card around rankings & stats
+            // 4. Clean Rankings & Stats directly over the themed background (no Liquid Glass panel)
             val padding = 72f
-            val panelTop = imgY + imgSize + 58f
-            val panelRect = RectF(padding - 16f, panelTop, WIDTH - padding + 16f, panelTop + 690f)
-            drawIos26LiquidGlassPanel(
-                sourceBitmap = bitmap,
-                canvas = canvas,
-                rect = panelRect,
-                cornerRadius = 48f,
-                isDarkGlass = theme.isDarkBg,
-            )
-
-            var currentY = panelTop + 76f
-            val leftColX = padding + 16f
+            var currentY = imgY + imgSize + 108f
+            val leftColX = padding
             val rightColX = WIDTH / 2f + 22f
-            val maxColWidth = WIDTH / 2f - padding - 46f
+            val maxColWidth = WIDTH / 2f - padding - 34f
 
             val textColor = if (theme.isDarkBg) Color.WHITE else Color.parseColor("#111111")
             val subtleTextColor =
-                if (theme.isDarkBg) Color.argb(210, 255, 255, 255) else Color.argb(200, 17, 17, 17)
-            val textShadowColor =
-                if (theme.isDarkBg) Color.argb(125, 0, 0, 0) else Color.argb(95, 255, 255, 255)
+                if (theme.isDarkBg) Color.argb(200, 255, 255, 255) else Color.argb(190, 17, 17, 17)
 
             val labelPaint =
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = subtleTextColor
                     textSize = 38f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-                    setShadowLayer(5f, 0f, 1.5f, textShadowColor)
                 }
             canvas.drawText("Top Artists", leftColX, currentY, labelPaint)
             canvas.drawText("Top Songs", rightColX, currentY, labelPaint)
@@ -369,7 +313,6 @@ object FandoShareCardGenerators {
                     color = textColor
                     textSize = 42f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                    setShadowLayer(6f, 0f, 2f, textShadowColor)
                 }
             for (i in 0 until 5) {
                 val y = currentY + i * 64f
@@ -392,7 +335,6 @@ object FandoShareCardGenerators {
                     color = textColor
                     textSize = 86f
                     typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-                    setShadowLayer(8f, 0f, 2.5f, textShadowColor)
                 }
             val nf = NumberFormat.getNumberInstance(Locale.US)
             canvas.drawText(nf.format(data.minutesListened), leftColX, currentY, bigStatPaint)

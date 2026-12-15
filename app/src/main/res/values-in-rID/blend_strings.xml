@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blend_title">Blend</string>
+    <string name="blend_subtitle">Gabungkan selera musik (maks. %1$d orang)</string>
+    <string name="blend_back">Kembali</string>
+    <string name="blend_refresh">Segarkan</string>
+    <string name="blend_close">Tutup</string>
+    <string name="blend_cancel">Batal</string>
+    <string name="blend_copy">Salin</string>
+    <string name="blend_retry">Coba Lagi</string>
+    <string name="blend_more_options">Menu lainnya</string>
+
+    <string name="blend_login_title">Login untuk Membuat Blend</string>
+    <string name="blend_login_desc">Masuk dengan akun Fando\'s Music untuk menggabungkan selera musik, melihat Taste Match, dan berbagi Blend Story bersama hingga %1$d teman.</string>
+    <string name="blend_login_button">Masuk ke Fando\'s Music</string>
+
+    <string name="blend_invite_friends_title">Undang Teman</string>
+    <string name="blend_invite_friends_desc">Ajak temanmu untuk membuat Blend, playlist otomatis yang mencocokkan selera musik kalian.</string>
+    <string name="blend_invite_friends_note">Catatan: Kamu bisa mengundang hingga %1$d orang. Peserta lain akan melihat foto profil dan nama akunmu.</string>
+    <string name="blend_invite_code_label">KODE UNDANGAN: %1$s</string>
+    <string name="blend_invite_button">Undang</string>
+    <string name="blend_share_link">Bagikan Link</string>
+    <string name="blend_copy_link">Salin Link</string>
+    <string name="blend_invite_share_chooser">Undang ke Blend</string>
+    <string name="blend_invite_share_text">Yuk gabung ke Fando\'s Music Blend aku! (%1$d/%2$d peserta)\nKode: %3$s\n%4$s</string>
+
+    <string name="blend_preview_header">YOUR BLEND • %1$s</string>
+    <string name="blend_preview_loading">Memuat undangan Blend…</string>
+    <string name="blend_preview_friend_fallback">Teman</string>
+    <string name="blend_preview_participants_count">%1$d/%2$d peserta</string>
+    <string name="blend_preview_already_member">Kamu Sudah di Blend Ini!</string>
+    <string name="blend_preview_full_title">Blend Sudah Penuh</string>
+    <string name="blend_preview_join_title">Gabung ke Blend Ini!</string>
+    <string name="blend_preview_desc">Lihat seberapa cocok selera musik kalian, vibe mendengarkan, dan lagu yang mempersatukan kalian.</string>
+    <string name="blend_preview_note">Catatan: Peserta yang terhubung akan melihat foto profil dan nama akunmu. Maksimal %1$d peserta.</string>
+    <string name="blend_preview_open_story">Buka Blend &amp; Story</string>
+    <string name="blend_full_badge">Penuh (%1$d/%2$d)</string>
+    <string name="blend_join_button">Gabung</string>
+
+    <string name="blend_hero_title">Buat atau Gabung Blend</string>
+    <string name="blend_hero_desc">Playlist otomatis yang diperbarui tiap hari berdasarkan selera musik kamu dan hingga %1$d teman lainnya.</string>
+    <string name="blend_create_button">Buat Blend</string>
+    <string name="blend_join_code_button">Gabung Kode</string>
+
+    <string name="blend_pending_invites_header">Undangan Menunggu Teman (%1$d)</string>
+    <string name="blend_code_prefix">Kode %1$s</string>
+    <string name="blend_waiting_single_member">1/%1$d peserta • Menunggu teman</string>
+    <string name="blend_your_blends_header">Blend Kamu (%1$d)</string>
+    <string name="blend_empty_title">Belum ada Blend</string>
+    <string name="blend_empty_desc">Buat Blend baru lalu bagikan kodenya ke teman, atau masukkan kode undangan dari temanmu.</string>
+
+    <string name="blend_join_dialog_title">Gabung ke Blend</string>
+    <string name="blend_join_dialog_desc">Masukkan kode 6 huruf atau tempel link undangan Blend dari temanmu.</string>
+    <string name="blend_join_dialog_label">Kode atau Link Blend</string>
+    <string name="blend_join_dialog_placeholder">Contoh: A7K9M2</string>
+    <string name="blend_join_dialog_confirm">Lihat Undangan</string>
+
+    <string name="blend_card_stats">%1$d/%2$d • %3$d lagu</string>
+    <string name="blend_card_taste_match">%1$d%% Taste Match • %2$s</string>
+    <string name="blend_card_waiting">Kode: %1$s • Menunggu teman bergabung</string>
+
+    <string name="blend_detail_refresh">Perbarui Blend</string>
+    <string name="blend_detail_copy_code">Salin Kode (%1$s)</string>
+    <string name="blend_detail_leave">Keluar dari Blend</string>
+    <string name="blend_detail_not_found">Blend tidak ditemukan</string>
+    <string name="blend_detail_participants_code">%1$d/%2$d peserta • Kode %3$s</string>
+    <string name="blend_detail_invite_more_hint">Undang minimal 1 teman lagi (maks. %1$d orang) untuk menghitung Taste Match dan mencampur lagu kalian!</string>
+    <string name="blend_detail_play">Putar</string>
+    <string name="blend_detail_shuffle">Acak</string>
+    <string name="blend_detail_story">Blend Story</string>
+    <string name="blend_detail_track_list">Daftar Lagu (%1$d)</string>
+    <string name="blend_detail_updated">Diperbarui %1$s</string>
+    <string name="blend_detail_leave_title">Keluar dari Blend?</string>
+    <string name="blend_detail_leave_message">Kamu akan keluar dari \"%1$s\". Daftar lagu akan diperbarui untuk peserta yang tersisa.</string>
+    <string name="blend_detail_leave_confirm">Keluar</string>
+    <string name="blend_badge_shared">Bersama</string>
+    <string name="blend_badge_same_artist">Artis Sama</string>
+
+    <string name="blend_story_header">BLEND STORY</string>
+    <string name="blend_story_unmute">Nyalakan audio</string>
+    <string name="blend_story_mute">Bisukan audio</string>
+    <string name="blend_story_preparing">Menyiapkan gambar…</string>
+    <string name="blend_story_share_button">Bagikan Story Ini</string>
+    <string name="blend_story_share_chooser">Bagikan Blend Story</string>
+    <string name="blend_story_share_caption">Taste Match kami %1$d%% di Fando\'s Music Blend! Gabung: %2$s</string>
+    <string name="blend_story_taste_match_label">TASTE MATCH</string>
+    <string name="blend_story_taste_match_fallback">Selera musik kalian menyatu!</string>
+    <string name="blend_story_taste_match_pill">%1$d%% Taste Match</string>
+    <string name="blend_story_anthem_intro">Lagu yang mempersatukan kalian adalah</string>
+    <string name="blend_story_anthem_header">LAGU PEMERSATU KALIAN</string>
+    <string name="blend_story_anthem_empty">Belum ada lagu pemersatu</string>
+    <string name="blend_story_anthem_queue_suffix">Lagu Pemersatu</string>
+    <string name="blend_story_anthem_pause">Jeda Lagu</string>
+    <string name="blend_story_anthem_play">Putar Lagu Pemersatu</string>
+    <string name="blend_story_anthem_invite_hint">Ajak temanmu bergabung agar lagu pemersatu kalian muncul di sini!</string>
+    <string name="blend_story_artists_header">ARTIS FAVORIT BERSAMA</string>
+    <string name="blend_story_artists_poster_header">ARTIS YANG SAMA-SAMA KALIAN SUKAI</string>
+    <string name="blend_story_artists_empty">Belum ada irisan artis yang sama. Terus putar lagu favoritmu!</string>
+    <string name="blend_story_artists_poster_empty">Terus dengarkan musik bersama untuk menemukan artis favorit kalian!</string>
+    <string name="blend_story_vibe_header">VIBE MENDENGARKAN KALIAN</string>
+    <string name="blend_story_poster_footer">Kode Blend: %1$s  •  %2$d/%3$d peserta</string>
+
+    <string name="blend_msg_invite_not_found">Undangan Blend tidak ditemukan</string>
+    <string name="blend_msg_create_failed">Gagal membuat undangan Blend</string>
+    <string name="blend_msg_joined">Berhasil bergabung ke %1$s!</string>
+    <string name="blend_msg_join_failed">Gagal bergabung ke Blend</string>
+    <string name="blend_msg_refreshed">Blend diperbarui dengan selera musik terbaru!</string>
+    <string name="blend_msg_refresh_failed">Gagal memperbarui Blend</string>
+    <string name="blend_msg_left">Kamu keluar dari Blend.</string>
+    <string name="blend_msg_leave_failed">Gagal keluar dari Blend</string>
+    <string name="blend_msg_export_failed">Gagal mengekspor Blend Story</string>
+
+    <string name="blend_err_login_required">Silakan login ke akun Fando\'s Music terlebih dahulu</string>
+    <string name="blend_err_session_expired">Sesi login kedaluwarsa. Silakan login ulang.</string>
+    <string name="blend_err_invalid_code">Kode Blend tidak valid</string>
+    <string name="blend_err_invalid_code_or_link">Kode atau link Blend tidak valid</string>
+    <string name="blend_err_code_not_found">Blend dengan kode %1$s tidak ditemukan</string>
+    <string name="blend_err_blend_full">Blend ini sudah penuh (maksimal %1$d peserta).</string>
+</resources>

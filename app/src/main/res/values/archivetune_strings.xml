@@ -284,7 +284,7 @@
     <string name="aod_customize_marquee_titles">Marquee Song Titles</string>
     <string name="aod_customize_marquee_titles_desc">Scroll long song titles instead of truncating</string>
     <string name="aod_customize_minimal_locked_view">Minimal Locked View</string>
-    <string name="aod_customize_minimal_locked_view_desc">When locked, show only clock and song title — hides artwork and controls</string>
+    <string name="aod_customize_minimal_locked_view_desc">When locked, show only clock and song title - hides artwork and controls</string>
     <string name="aod_customize_touch_lock">Touch Lock Enabled</string>
     <string name="aod_customize_touch_lock_desc">Prevents accidental touches on AOD screen</string>
     <string name="aod_customize_show_clock">Show Digital Clock</string>
@@ -819,7 +819,7 @@
     <string name="import_search_local">Search Local</string>
     <string name="import_search_youtube">Search YouTube</string>
     <string name="import_no_search_results">No matching songs found.</string>
-    <string name="import_matched_to">Matched to: %1$s — %2$s</string>
+    <string name="import_matched_to">Matched to: %1$s - %2$s</string>
     <string name="change_song_source">Change source</string>
     <string name="change_song_source_desc">Replace this playlist entry from Local or Fando\'s Music.</string>
     <string name="replace_song">Replace song</string>

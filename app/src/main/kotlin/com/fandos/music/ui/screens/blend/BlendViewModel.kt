@@ -4,16 +4,19 @@
 
 package com.fandos.music.ui.screens.blend
 
+import android.content.Context
 import android.net.Uri
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fandos.music.R
 import com.fandos.music.auth.FandoFirebaseSession
 import com.fandos.music.blend.BlendPlaylist
 import com.fandos.music.blend.BlendRepository
 import com.fandos.music.blend.BlendStoryShareRepository
 import com.fandos.music.blend.BlendStorySlide
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -49,6 +52,7 @@ sealed interface BlendUiEvent {
 class BlendViewModel
     @Inject
     constructor(
+        @ApplicationContext private val context: Context,
         private val blendRepository: BlendRepository,
         private val storyShareRepository: BlendStoryShareRepository,
     ) : ViewModel() {
@@ -102,7 +106,9 @@ class BlendViewModel
                     .onSuccess { blend ->
                         _uiState.update { it.copy(previewBlend = blend, errorMessage = null) }
                     }.onFailure { err ->
-                        _uiState.update { it.copy(errorMessage = err.message ?: "Undangan Blend tidak ditemukan") }
+                        _uiState.update {
+                            it.copy(errorMessage = err.message ?: context.getString(R.string.blend_msg_invite_not_found))
+                        }
                     }
                 _uiState.update { it.copy(isLoadingPreview = false) }
             }
@@ -130,7 +136,7 @@ class BlendViewModel
                         _uiState.update { it.copy(createdInviteBlend = blend) }
                         _events.emit(BlendUiEvent.ShareInviteLink(blend))
                     }.onFailure { err ->
-                        val msg = err.message ?: "Gagal membuat undangan Blend"
+                        val msg = err.message ?: context.getString(R.string.blend_msg_create_failed)
                         _uiState.update { it.copy(errorMessage = msg) }
                         _events.emit(BlendUiEvent.ShowMessage(msg))
                     }
@@ -145,10 +151,10 @@ class BlendViewModel
                     .joinBlend(rawCodeOrLink)
                     .onSuccess { blend ->
                         _uiState.update { it.copy(activeBlend = blend, previewBlend = null) }
-                        _events.emit(BlendUiEvent.ShowMessage("Berhasil bergabung ke ${blend.title}!"))
+                        _events.emit(BlendUiEvent.ShowMessage(context.getString(R.string.blend_msg_joined, blend.title)))
                         _events.emit(BlendUiEvent.OpenBlend(blend.code, openStory = blend.isReady))
                     }.onFailure { err ->
-                        val msg = err.message ?: "Gagal bergabung ke Blend"
+                        val msg = err.message ?: context.getString(R.string.blend_msg_join_failed)
                         _uiState.update { it.copy(errorMessage = msg) }
                         _events.emit(BlendUiEvent.ShowMessage(msg))
                     }
@@ -163,9 +169,9 @@ class BlendViewModel
                     .refreshBlend(code)
                     .onSuccess { blend ->
                         _uiState.update { it.copy(activeBlend = blend) }
-                        _events.emit(BlendUiEvent.ShowMessage("Blend diperbarui dengan selera musik terbaru!"))
+                        _events.emit(BlendUiEvent.ShowMessage(context.getString(R.string.blend_msg_refreshed)))
                     }.onFailure { err ->
-                        val msg = err.message ?: "Gagal memperbarui Blend"
+                        val msg = err.message ?: context.getString(R.string.blend_msg_refresh_failed)
                         _uiState.update { it.copy(errorMessage = msg) }
                         _events.emit(BlendUiEvent.ShowMessage(msg))
                     }
@@ -180,10 +186,10 @@ class BlendViewModel
                     .leaveBlend(code)
                     .onSuccess {
                         _uiState.update { it.copy(activeBlend = null) }
-                        _events.emit(BlendUiEvent.ShowMessage("Kamu keluar dari Blend."))
+                        _events.emit(BlendUiEvent.ShowMessage(context.getString(R.string.blend_msg_left)))
                         _events.emit(BlendUiEvent.LeftBlend)
                     }.onFailure { err ->
-                        val msg = err.message ?: "Gagal keluar dari Blend"
+                        val msg = err.message ?: context.getString(R.string.blend_msg_leave_failed)
                         _uiState.update { it.copy(errorMessage = msg) }
                         _events.emit(BlendUiEvent.ShowMessage(msg))
                     }
@@ -201,10 +207,16 @@ class BlendViewModel
                     storyShareRepository.exportSlide(blend, slide)
                 }.onSuccess { uri ->
                     val caption =
-                        "Taste Match kami ${blend.insights.tasteMatchPercent}% di Fando's Music Blend! Gabung: ${com.fandos.music.blend.BlendLink.appShareUrl(blend.code)}"
+                        context.getString(
+                            R.string.blend_story_share_caption,
+                            blend.insights.tasteMatchPercent,
+                            com.fandos.music.blend.BlendLink.appShareUrl(blend.code),
+                        )
                     _events.emit(BlendUiEvent.ShareStoryUri(uri, caption))
                 }.onFailure { err ->
-                    _events.emit(BlendUiEvent.ShowMessage(err.message ?: "Gagal mengekspor Blend Story"))
+                    _events.emit(
+                        BlendUiEvent.ShowMessage(err.message ?: context.getString(R.string.blend_msg_export_failed)),
+                    )
                 }
                 _uiState.update { it.copy(isSharingStory = false) }
             }

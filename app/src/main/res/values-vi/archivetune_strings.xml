@@ -570,7 +570,7 @@
     <string name="aod_customize_marquee_titles">Tiêu đề bài hát chạy</string>
     <string name="aod_customize_marquee_titles_desc">Cuộn tiêu đề bài hát dài thay vì cắt bớt</string>
     <string name="aod_customize_minimal_locked_view">Chế độ xem khóa tối giản</string>
-    <string name="aod_customize_minimal_locked_view_desc">Khi bị khóa, chỉ hiển thị đồng hồ và tiêu đề bài hát — ẩn tác phẩm và điều khiển</string>
+    <string name="aod_customize_minimal_locked_view_desc">Khi bị khóa, chỉ hiển thị đồng hồ và tiêu đề bài hát - ẩn tác phẩm và điều khiển</string>
     <string name="aod_customize_touch_lock">Bật khóa cảm ứng</string>
     <string name="aod_customize_touch_lock_desc">Ngăn chặn chạm vô tình trên màn hình AOD</string>
     <string name="aod_customize_show_clock">Hiển thị đồng hồ số</string>
@@ -642,7 +642,7 @@
     <string name="import_search_local">Tìm cục bộ</string>
     <string name="import_search_youtube">Tìm trên YouTube</string>
     <string name="import_no_search_results">Không tìm thấy bài hát phù hợp.</string>
-    <string name="import_matched_to">Khớp với: %1$s — %2$s</string>
+    <string name="import_matched_to">Khớp với: %1$s - %2$s</string>
     <string name="change_song_source">Thay đổi nguồn</string>
     <string name="change_song_source_desc">Thay thế mục nhập danh sách phát này từ Cục bộ hoặc Fando\'s Music.</string>
     <string name="replace_song">Thay thế bài hát</string>

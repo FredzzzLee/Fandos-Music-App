@@ -595,7 +595,7 @@
     <string name="aod_customize_marquee_titles">Títulos de músicas em destaque</string>
     <string name="aod_customize_marquee_titles_desc">Exibir títulos de músicas longos em rolagem, em vez de cortá-los</string>
     <string name="aod_customize_minimal_locked_view">Visualização mínima bloqueada</string>
-    <string name="aod_customize_minimal_locked_view_desc">Quando bloqueado, exibe apenas o relógio e o título da música — oculta a capa e os controles</string>
+    <string name="aod_customize_minimal_locked_view_desc">Quando bloqueado, exibe apenas o relógio e o título da música - oculta a capa e os controles</string>
     <string name="aod_customize_touch_lock">Bloqueio por toque ativado</string>
     <string name="aod_customize_touch_lock_desc">Evita toques acidentais na tela AOD</string>
     <string name="aod_customize_show_clock">Mostrar relógio digital</string>
@@ -651,7 +651,7 @@
     <string name="import_search_local">Pesquisar Localmente</string>
     <string name="import_search_youtube">Pesquisar no YouTube</string>
     <string name="import_no_search_results">Não foram encontradas músicas correspondentes.</string>
-    <string name="import_matched_to">Correspondência: %1$s — %2$s</string>
+    <string name="import_matched_to">Correspondência: %1$s - %2$s</string>
     <string name="change_song_source">Alterar fonte</string>
     <string name="change_song_source_desc">Substitua esta entrada de playlist pelo conteúdo local ou do Fando\'s Music.</string>
     <string name="replace_song">Substituir música</string>

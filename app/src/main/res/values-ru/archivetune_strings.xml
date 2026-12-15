@@ -423,7 +423,7 @@
     <string name="aod_customize_marquee_titles">Бегущие названия песен</string>
     <string name="aod_customize_marquee_titles_desc">Прокручивать длинные названия песен вместо обрезки</string>
     <string name="aod_customize_minimal_locked_view">Минимальный вид при блокировке</string>
-    <string name="aod_customize_minimal_locked_view_desc">В заблокированном состоянии показывать только часы и название песни — скрывает обложку и элементы управления</string>
+    <string name="aod_customize_minimal_locked_view_desc">В заблокированном состоянии показывать только часы и название песни - скрывает обложку и элементы управления</string>
     <string name="aod_customize_touch_lock">Блокировка касаний включена</string>
     <string name="aod_customize_touch_lock_desc">Предотвращает случайные касания на экране AOD</string>
     <string name="aod_customize_show_clock">Показывать цифровые часы</string>
@@ -603,7 +603,7 @@
     <string name="import_search_local">Поиск локально</string>
     <string name="import_search_youtube">Поиск в YouTube</string>
     <string name="import_no_search_results">Подходящих песен не найдено.</string>
-    <string name="import_matched_to">Сопоставлено с: %1$s — %2$s</string>
+    <string name="import_matched_to">Сопоставлено с: %1$s - %2$s</string>
     <string name="change_song_source">Изменить источник</string>
     <string name="change_song_source_desc">Заменить эту запись плейлиста из локального источника или Fando\'s Music.</string>
     <string name="replace_song">Заменить песню</string>

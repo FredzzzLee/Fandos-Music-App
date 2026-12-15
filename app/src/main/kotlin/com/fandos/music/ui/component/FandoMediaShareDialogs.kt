@@ -324,7 +324,7 @@ fun FandoSongShareDialog(
                                         context = context,
                                         bitmap = bmp,
                                         fileName = "FandoMusic-$safeName",
-                                        title = "${data.title} — Fando's Music",
+                                        title = "${data.title} - Fando's Music",
                                         text = "Listening to ${data.title} by ${data.artist} on Fando's Music (fandomusic.web.app)",
                                     ).onSuccess { intent ->
                                         context.startActivity(intent)
@@ -912,8 +912,8 @@ fun FandoLyricsShareDialog(
                                         context = context,
                                         bitmap = bmp,
                                         fileName = "FandoLyrics-$safeName",
-                                        title = "${data.title} Lyrics — Fando's Music",
-                                        text = "\"${data.lines.joinToString("\n")}\"\n— ${data.title} by ${data.artist} on Fando's Music (fandomusic.web.app)",
+                                        title = "${data.title} Lyrics - Fando's Music",
+                                        text = "\"${data.lines.joinToString("\n")}\"\n- ${data.title} by ${data.artist} on Fando's Music (fandomusic.web.app)",
                                     ).onSuccess { intent ->
                                         context.startActivity(intent)
                                     }.onFailure {

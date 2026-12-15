@@ -29,6 +29,7 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.toBitmap
+import com.fandos.music.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -191,7 +192,7 @@ class BlendStoryShareRepository
 
                     // Big Match Percentage
                     val pctText =
-                        if (blend.isReady) "${blend.insights.tasteMatchPercent}%" else "—"
+                        if (blend.isReady) "${blend.insights.tasteMatchPercent}%" else "-"
                     drawTextBlock(
                         canvas = canvas,
                         text = pctText,
@@ -205,7 +206,7 @@ class BlendStoryShareRepository
                     )
                     drawTextBlock(
                         canvas = canvas,
-                        text = "TASTE MATCH",
+                        text = context.getString(R.string.blend_story_taste_match_label),
                         x = 84f,
                         y = 1010f,
                         width = 912,
@@ -216,7 +217,10 @@ class BlendStoryShareRepository
                     )
                     drawTextBlock(
                         canvas = canvas,
-                        text = blend.insights.matchLabel.ifBlank { "Selera musik kalian menyatu!" },
+                        text =
+                            blend.insights.matchLabel.ifBlank {
+                                context.getString(R.string.blend_story_taste_match_fallback)
+                            },
                         x = 100f,
                         y = 1090f,
                         width = 880,
@@ -230,7 +234,7 @@ class BlendStoryShareRepository
                 BlendStorySlide.SHARED_ANTHEM -> {
                     drawTextBlock(
                         canvas = canvas,
-                        text = "LAGU PEMERSATU KALIAN",
+                        text = context.getString(R.string.blend_story_anthem_header),
                         x = 84f,
                         y = 330f,
                         width = 912,
@@ -251,7 +255,7 @@ class BlendStoryShareRepository
                     val anthem = blend.insights.sharedAnthem
                     drawTextBlock(
                         canvas = canvas,
-                        text = anthem?.title ?: "Belum ada lagu pemersatu",
+                        text = anthem?.title ?: context.getString(R.string.blend_story_anthem_empty),
                         x = 84f,
                         y = 1110f,
                         width = 912,
@@ -276,7 +280,7 @@ class BlendStoryShareRepository
                 BlendStorySlide.SHARED_ARTISTS -> {
                     drawTextBlock(
                         canvas = canvas,
-                        text = "ARTIS YANG SAMA-SAMA KALIAN SUKAI",
+                        text = context.getString(R.string.blend_story_artists_poster_header),
                         x = 84f,
                         y = 340f,
                         width = 912,
@@ -288,7 +292,7 @@ class BlendStoryShareRepository
                     if (artists.isEmpty()) {
                         drawTextBlock(
                             canvas = canvas,
-                            text = "Terus dengarkan musik bersama untuk menemukan artis favorit kalian!",
+                            text = context.getString(R.string.blend_story_artists_poster_empty),
                             x = 84f,
                             y = 640f,
                             width = 912,
@@ -329,7 +333,7 @@ class BlendStoryShareRepository
                 BlendStorySlide.LISTENING_VIBE -> {
                     drawTextBlock(
                         canvas = canvas,
-                        text = "VIBE MENDENGARKAN KALIAN",
+                        text = context.getString(R.string.blend_story_vibe_header),
                         x = 84f,
                         y = 340f,
                         width = 912,
@@ -370,7 +374,13 @@ class BlendStoryShareRepository
             // Footer CTA
             drawTextBlock(
                 canvas = canvas,
-                text = "Kode Blend: ${blend.code}  •  ${blend.participants.size}/${BlendConstants.MAX_PARTICIPANTS} peserta",
+                text =
+                    context.getString(
+                        R.string.blend_story_poster_footer,
+                        blend.code,
+                        blend.participants.size,
+                        BlendConstants.MAX_PARTICIPANTS,
+                    ),
                 x = 84f,
                 y = 1740f,
                 width = 912,

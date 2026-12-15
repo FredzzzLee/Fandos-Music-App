@@ -578,7 +578,7 @@
     <string name="aod_background_adaptive_art">Pochette d\'album adaptative</string>
     <string name="aod_background_frosted_wallpaper">Papier peint givré</string>
     <string name="aod_background_adaptive_frosted">Givré adaptatif</string>
-    <string name="aod_customize_minimal_locked_view_desc">En mode verrouillé, n\'afficher que l\'heure et le titre de la chanson — masque la pochette et les commandes</string>
+    <string name="aod_customize_minimal_locked_view_desc">En mode verrouillé, n\'afficher que l\'heure et le titre de la chanson - masque la pochette et les commandes</string>
     <string name="aod_customize_touch_lock">Fonction « Touch Lock » activée</string>
     <string name="aod_customize_proximity_blackout">Occultation « Pocket » et « Face-Down »</string>
     <string name="aod_customize_proximity_blackout_desc">Éteindre l\'écran lorsque le capteur de proximité détecte que l\'appareil est dans une poche ou posé écran vers le bas</string>
@@ -646,7 +646,7 @@
     <string name="import_search_local">Recherche locale</string>
     <string name="import_search_youtube">Rechercher sur YouTube</string>
     <string name="import_no_search_results">Aucun titre correspondant n\'a été trouvé.</string>
-    <string name="import_matched_to">Correspondance trouvée : %1$s — %2$s</string>
+    <string name="import_matched_to">Correspondance trouvée : %1$s - %2$s</string>
     <string name="change_song_source">Modifier la source</string>
     <string name="change_song_source_desc">Remplacez cette entrée de playlist depuis votre playlist locale ou Fando\'s Music.</string>
     <string name="replace_song">Remplacer le morceau</string>

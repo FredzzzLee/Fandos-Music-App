@@ -192,7 +192,7 @@
     <string name="aod_customize_marquee_titles">Judul Lagu Berjalan</string>
     <string name="aod_customize_marquee_titles_desc">Gulir judul lagu yang panjang daripada memotongnya</string>
     <string name="aod_customize_minimal_locked_view">Tampilan Terkunci Minimal</string>
-    <string name="aod_customize_minimal_locked_view_desc">Saat terkunci, hanya tampilkan jam dan judul lagu — sembunyikan sampul dan kontrol</string>
+    <string name="aod_customize_minimal_locked_view_desc">Saat terkunci, hanya tampilkan jam dan judul lagu - sembunyikan sampul dan kontrol</string>
     <string name="aod_customize_touch_lock">Kunci Sentuh Diaktifkan</string>
     <string name="aod_customize_touch_lock_desc">Mencegah sentuhan yang tidak disengaja pada layar AOD</string>
     <string name="aod_customize_show_clock">Tampilkan Jam Digital</string>
@@ -595,7 +595,7 @@
     <string name="import_search_local">Cari Lokal</string>
     <string name="import_search_youtube">Cari YouTube</string>
     <string name="import_no_search_results">Tidak ada lagu yang cocok.</string>
-    <string name="import_matched_to">Cocok dengan: %1$s — %2$s</string>
+    <string name="import_matched_to">Cocok dengan: %1$s - %2$s</string>
     <string name="change_song_source">Ubah sumber</string>
     <string name="change_song_source_desc">Ganti entri playlist ini dari Musik Lokal atau Fando\'s Music.</string>
     <string name="replace_song">Ganti lagu</string>

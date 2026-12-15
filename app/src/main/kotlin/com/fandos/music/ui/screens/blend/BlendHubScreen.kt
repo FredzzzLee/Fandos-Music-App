@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -113,14 +114,21 @@ fun BlendHubScreen(
     fun shareAppInvite(blend: BlendPlaylist) {
         val shareUrl = BlendLink.appShareUrl(blend.code)
         val text =
-            "Yuk gabung ke Fando's Music Blend aku! (${blend.participants.size}/${BlendConstants.MAX_PARTICIPANTS} peserta)\n" +
-                "Kode: ${blend.code}\n$shareUrl"
+            context.getString(
+                R.string.blend_invite_share_text,
+                blend.participants.size,
+                BlendConstants.MAX_PARTICIPANTS,
+                blend.code,
+                shareUrl,
+            )
         val intent =
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             }
-        context.startActivity(Intent.createChooser(intent, "Undang ke Blend"))
+        context.startActivity(
+            Intent.createChooser(intent, context.getString(R.string.blend_invite_share_chooser)),
+        )
     }
 
     fun copyInviteLink(code: String) {
@@ -171,9 +179,9 @@ fun BlendHubScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Blend", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.blend_title), fontWeight = FontWeight.Bold)
                         Text(
-                            text = "Gabungkan selera musik (maks. ${BlendConstants.MAX_PARTICIPANTS} orang)",
+                            text = stringResource(R.string.blend_subtitle, BlendConstants.MAX_PARTICIPANTS),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -197,7 +205,7 @@ fun BlendHubScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = "Kembali",
+                            contentDescription = stringResource(R.string.blend_back),
                         )
                     }
                 },
@@ -209,7 +217,7 @@ fun BlendHubScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.replay),
-                                contentDescription = "Segarkan",
+                                contentDescription = stringResource(R.string.blend_refresh),
                             )
                         }
                     }
@@ -243,12 +251,12 @@ fun BlendHubScreen(
                             modifier = Modifier.size(44.dp),
                         )
                         Text(
-                            text = "Login untuk Membuat Blend",
+                            text = stringResource(R.string.blend_login_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "Masuk dengan akun Fando's Music untuk menggabungkan selera musik, melihat Taste Match, dan berbagi Blend Story bersama hingga ${BlendConstants.MAX_PARTICIPANTS} teman.",
+                            text = stringResource(R.string.blend_login_desc, BlendConstants.MAX_PARTICIPANTS),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -258,7 +266,7 @@ fun BlendHubScreen(
                             shape = RoundedCornerShape(50),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("Masuk ke Fando's Music")
+                            Text(stringResource(R.string.blend_login_button))
                         }
                     }
                 }
@@ -297,14 +305,32 @@ fun BlendHubScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    // Liquid Glass Venn Interlock: User Avatar + Frosted (+)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
+                    // Venn Interlock: Frosted (+) in back, User Avatar in front
+                    Box(
+                        modifier = Modifier.width(190.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .size(106.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(alpha = 0.1f))
+                                    .border(2.dp, Color.White.copy(alpha = 0.36f), CircleShape),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.add),
+                                contentDescription = stringResource(R.string.blend_invite_friends_title),
+                                tint = Color.White,
+                                modifier = Modifier.size(34.dp),
+                            )
+                        }
                         Box(
                             modifier =
                                 Modifier
+                                    .align(Alignment.CenterStart)
                                     .size(106.dp)
                                     .clip(CircleShape)
                                     .background(Brush.linearGradient(listOf(Color(0xFF7C4DFF), Color(0xFFEC4899))))
@@ -317,39 +343,22 @@ fun BlendHubScreen(
                                 borderWidth = 2.dp,
                             )
                         }
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier =
-                                Modifier
-                                    .offset(x = (-22).dp)
-                                    .size(106.dp)
-                                    .clip(CircleShape)
-                                    .background(Color.White.copy(alpha = 0.1f))
-                                    .border(2.dp, Color.White.copy(alpha = 0.36f), CircleShape),
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.add),
-                                contentDescription = "Undang teman",
-                                tint = Color.White,
-                                modifier = Modifier.size(34.dp),
-                            )
-                        }
                     }
 
                     Text(
-                        text = "Undang Teman",
+                        text = stringResource(R.string.blend_invite_friends_title),
                         color = Color.White,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Black,
                     )
                     Text(
-                        text = "Ajak temanmu untuk membuat Blend — playlist otomatis yang mencocokkan selera musik kalian.",
+                        text = stringResource(R.string.blend_invite_friends_desc),
                         color = Color.White.copy(alpha = 0.8f),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                     )
                     Text(
-                        text = "Catatan: Kamu bisa mengundang hingga ${BlendConstants.MAX_PARTICIPANTS} orang. Peserta lain akan melihat foto profil dan nama akunmu.",
+                        text = stringResource(R.string.blend_invite_friends_note, BlendConstants.MAX_PARTICIPANTS),
                         color = Color.White.copy(alpha = 0.6f),
                         style = MaterialTheme.typography.bodySmall,
                         textAlign = TextAlign.Center,
@@ -367,7 +376,7 @@ fun BlendHubScreen(
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Text(
-                                    text = "KODE UNDANGAN: ${createdBlend.code}",
+                                    text = stringResource(R.string.blend_invite_code_label, createdBlend.code),
                                     color = Color(0xFFC4B5FD),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -407,7 +416,15 @@ fun BlendHubScreen(
                             } else {
                                 Icon(painterResource(R.drawable.share), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(if (createdBlend != null) "Bagikan Link" else "Undang", fontWeight = FontWeight.Bold)
+                                Text(
+                                    text =
+                                        if (createdBlend != null) {
+                                            stringResource(R.string.blend_share_link)
+                                        } else {
+                                            stringResource(R.string.blend_invite_button)
+                                        },
+                                    fontWeight = FontWeight.Bold,
+                                )
                             }
                         }
                         if (createdBlend != null) {
@@ -418,7 +435,7 @@ fun BlendHubScreen(
                             ) {
                                 Icon(painterResource(R.drawable.copy), contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Salin")
+                                Text(stringResource(R.string.blend_copy))
                             }
                         }
                     }
@@ -427,9 +444,10 @@ fun BlendHubScreen(
         } else if (previewCodeInput != null) {
             val preview = uiState.previewBlend
             val participants = preview?.participants.orEmpty()
+            val friendFallback = stringResource(R.string.blend_preview_friend_fallback)
             val leadParticipant =
                 participants.firstOrNull()
-                    ?: BlendParticipant(uid = "host", email = "", nickname = "Teman")
+                    ?: BlendParticipant(uid = "host", email = "", nickname = friendFallback)
             val selfParticipant =
                 BlendParticipant(
                     uid = session!!.uid,
@@ -466,7 +484,7 @@ fun BlendHubScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Text(
-                        text = "YOUR BLEND • ${preview?.code ?: previewCodeInput.orEmpty()}",
+                        text = stringResource(R.string.blend_preview_header, preview?.code ?: previewCodeInput.orEmpty()),
                         color = Color.White.copy(alpha = 0.72f),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -475,7 +493,7 @@ fun BlendHubScreen(
 
                     if (uiState.isLoadingPreview) {
                         CircularProgressIndicator(color = Color(0xFF7C4DFF))
-                        Text("Memuat undangan Blend...", color = Color.White.copy(alpha = 0.75f))
+                        Text(stringResource(R.string.blend_preview_loading), color = Color.White.copy(alpha = 0.75f))
                     } else {
                         // Liquid Glass Venn Interlock: Lead Participant + Self
                         Row(
@@ -522,7 +540,7 @@ fun BlendHubScreen(
                             ) {
                                 BlendParticipantAvatarRow(participants = participants.take(5), avatarSize = 26.dp)
                                 Text(
-                                    text = "${participants.size}/${BlendConstants.MAX_PARTICIPANTS} peserta",
+                                    text = stringResource(R.string.blend_preview_participants_count, participants.size, BlendConstants.MAX_PARTICIPANTS),
                                     color = Color.White.copy(alpha = 0.75f),
                                     fontSize = 12.sp,
                                 )
@@ -530,20 +548,25 @@ fun BlendHubScreen(
                         }
 
                         Text(
-                            text = if (isAlreadyMember) "Kamu Sudah di Blend Ini!" else if (isFull) "Blend Sudah Penuh" else "Gabung ke Blend Ini!",
+                            text =
+                                when {
+                                    isAlreadyMember -> stringResource(R.string.blend_preview_already_member)
+                                    isFull -> stringResource(R.string.blend_preview_full_title)
+                                    else -> stringResource(R.string.blend_preview_join_title)
+                                },
                             color = Color.White,
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Black,
                             textAlign = TextAlign.Center,
                         )
                         Text(
-                            text = "Lihat seberapa cocok selera musik kalian, vibe mendengarkan, dan lagu yang mempersatukan kalian.",
+                            text = stringResource(R.string.blend_preview_desc),
                             color = Color.White.copy(alpha = 0.8f),
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Center,
                         )
                         Text(
-                            text = "Catatan: Peserta yang terhubung akan melihat foto profil dan nama akunmu. Maksimal ${BlendConstants.MAX_PARTICIPANTS} peserta.",
+                            text = stringResource(R.string.blend_preview_note, BlendConstants.MAX_PARTICIPANTS),
                             color = Color.White.copy(alpha = 0.6f),
                             style = MaterialTheme.typography.bodySmall,
                             textAlign = TextAlign.Center,
@@ -589,9 +612,14 @@ fun BlendHubScreen(
                                 Text(
                                     text =
                                         when {
-                                            isAlreadyMember -> "Buka Blend & Story"
-                                            isFull -> "Penuh (${BlendConstants.MAX_PARTICIPANTS}/${BlendConstants.MAX_PARTICIPANTS})"
-                                            else -> "Gabung"
+                                            isAlreadyMember -> stringResource(R.string.blend_preview_open_story)
+                                            isFull ->
+                                                stringResource(
+                                                    R.string.blend_full_badge,
+                                                    BlendConstants.MAX_PARTICIPANTS,
+                                                    BlendConstants.MAX_PARTICIPANTS,
+                                                )
+                                            else -> stringResource(R.string.blend_join_button)
                                         },
                                     fontWeight = FontWeight.ExtraBold,
                                 )
@@ -641,13 +669,13 @@ fun BlendHubScreen(
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
                                 Text(
-                                    text = "Buat atau Gabung Blend",
+                                    text = stringResource(R.string.blend_hero_title),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                 )
                             }
                             Text(
-                                text = "Playlist otomatis yang diperbarui tiap hari berdasarkan selera musik kamu dan hingga ${BlendConstants.MAX_PARTICIPANTS - 1} teman lainnya.",
+                                text = stringResource(R.string.blend_hero_desc, BlendConstants.MAX_PARTICIPANTS - 1),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -678,7 +706,7 @@ fun BlendHubScreen(
                                         )
                                     }
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Buat Blend")
+                                    Text(stringResource(R.string.blend_create_button))
                                 }
                                 FilledTonalButton(
                                     onClick = { showJoinDialog = true },
@@ -692,7 +720,7 @@ fun BlendHubScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Gabung Kode")
+                                    Text(stringResource(R.string.blend_join_code_button))
                                 }
                             }
                         }
@@ -719,7 +747,7 @@ fun BlendHubScreen(
                 if (pendingInvites.isNotEmpty()) {
                     item {
                         Text(
-                            text = "Undangan Menunggu Teman (${pendingInvites.size})",
+                            text = stringResource(R.string.blend_pending_invites_header, pendingInvites.size),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -742,21 +770,21 @@ fun BlendHubScreen(
                                 BlendParticipantAvatarRow(participants = pending.participants, avatarSize = 30.dp)
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Kode ${pending.code}",
+                                        text = stringResource(R.string.blend_code_prefix, pending.code),
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                     )
                                     Text(
-                                        text = "1/${BlendConstants.MAX_PARTICIPANTS} peserta • Menunggu teman",
+                                        text = stringResource(R.string.blend_waiting_single_member, BlendConstants.MAX_PARTICIPANTS),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                                 IconButton(onClick = { copyInviteLink(pending.code) }) {
-                                    Icon(painterResource(R.drawable.copy), contentDescription = "Salin Link")
+                                    Icon(painterResource(R.drawable.copy), contentDescription = stringResource(R.string.blend_copy_link))
                                 }
                                 IconButton(onClick = { shareAppInvite(pending) }) {
-                                    Icon(painterResource(R.drawable.share), contentDescription = "Bagikan Link")
+                                    Icon(painterResource(R.drawable.share), contentDescription = stringResource(R.string.blend_share_link))
                                 }
                             }
                         }
@@ -770,7 +798,7 @@ fun BlendHubScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Blend Kamu (${activeBlends.size})",
+                            text = stringResource(R.string.blend_your_blends_header, activeBlends.size),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -802,12 +830,12 @@ fun BlendHubScreen(
                                     modifier = Modifier.size(36.dp),
                                 )
                                 Text(
-                                    text = "Belum ada Blend",
+                                    text = stringResource(R.string.blend_empty_title),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Text(
-                                    text = "Buat Blend baru lalu bagikan kodenya ke teman, atau masukkan kode undangan dari temanmu.",
+                                    text = stringResource(R.string.blend_empty_desc),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -829,19 +857,19 @@ fun BlendHubScreen(
     if (showJoinDialog) {
         AlertDialog(
             onDismissRequest = { showJoinDialog = false },
-            title = { Text("Gabung ke Blend") },
+            title = { Text(stringResource(R.string.blend_join_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Masukkan kode 6 huruf atau tempel link undangan Blend dari temanmu.",
+                        text = stringResource(R.string.blend_join_dialog_desc),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     OutlinedTextField(
                         value = joinInput,
                         onValueChange = { joinInput = it },
                         singleLine = true,
-                        label = { Text("Kode atau Link Blend") },
-                        placeholder = { Text("Contoh: A7K9M2") },
+                        label = { Text(stringResource(R.string.blend_join_dialog_label)) },
+                        placeholder = { Text(stringResource(R.string.blend_join_dialog_placeholder)) },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -859,12 +887,12 @@ fun BlendHubScreen(
                     },
                     enabled = joinInput.isNotBlank(),
                 ) {
-                    Text("Lihat Undangan")
+                    Text(stringResource(R.string.blend_join_dialog_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showJoinDialog = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.blend_cancel))
                 }
             },
         )
@@ -915,14 +943,25 @@ private fun BlendListCard(
                         avatarSize = 22.dp,
                     )
                     Text(
-                        text = "${blend.participants.size}/${BlendConstants.MAX_PARTICIPANTS} • ${blend.tracks.size} lagu",
+                        text =
+                            stringResource(
+                                R.string.blend_card_stats,
+                                blend.participants.size,
+                                BlendConstants.MAX_PARTICIPANTS,
+                                blend.tracks.size,
+                            ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (blend.isReady && blend.insights.tasteMatchPercent > 0) {
                     Text(
-                        text = "${blend.insights.tasteMatchPercent}% Taste Match • ${blend.insights.matchLabel}",
+                        text =
+                            stringResource(
+                                R.string.blend_card_taste_match,
+                                blend.insights.tasteMatchPercent,
+                                blend.insights.matchLabel,
+                            ),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.SemiBold,
@@ -931,7 +970,7 @@ private fun BlendListCard(
                     )
                 } else {
                     Text(
-                        text = "Kode: ${blend.code} • Menunggu teman bergabung",
+                        text = stringResource(R.string.blend_card_waiting, blend.code),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

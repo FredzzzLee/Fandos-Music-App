@@ -6,9 +6,12 @@
 
 package com.fandos.music.blend
 
+import android.content.Context
+import com.fandos.music.R
 import com.fandos.music.auth.FandoFirebaseRepository
 import com.fandos.music.auth.FandoFirebaseSession
 import com.fandos.music.db.MusicDatabase
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +28,7 @@ import javax.inject.Singleton
 class BlendRepository
     @Inject
     constructor(
+        @ApplicationContext private val context: Context,
         private val database: MusicDatabase,
         private val fandoFirebaseRepository: FandoFirebaseRepository,
     ) {
@@ -43,7 +47,7 @@ class BlendRepository
                 runCatching {
                     val creds =
                         fandoFirebaseRepository.getValidAuthCredentials()
-                            ?: throw BlendFirebaseException("Silakan login ke akun Fando's Music terlebih dahulu", 401)
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_login_required), 401)
                     val remote = firebaseClient.listBlendsForUser(creds.uid)
                     _blends.value = remote
                     remote
@@ -58,10 +62,13 @@ class BlendRepository
                 runCatching {
                     val normalized =
                         BlendLink.normalizeCode(code)
-                            ?: throw BlendFirebaseException("Kode Blend tidak valid")
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_invalid_code))
                     val existing =
                         firebaseClient.getBlend(normalized)
-                            ?: throw BlendFirebaseException("Blend dengan kode $normalized tidak ditemukan", 404)
+                            ?: throw BlendFirebaseException(
+                                context.getString(R.string.blend_err_code_not_found, normalized),
+                                404,
+                            )
 
                     val today = BlendEngine.todayDateKey()
                     val session = fandoFirebaseRepository.observeSession().first()
@@ -87,10 +94,10 @@ class BlendRepository
                 runCatching {
                     val session =
                         fandoFirebaseRepository.observeSession().first()
-                            ?: throw BlendFirebaseException("Silakan login ke akun Fando's Music terlebih dahulu", 401)
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_login_required), 401)
                     // Ensure valid token before generating
                     fandoFirebaseRepository.getValidAuthCredentials()
-                        ?: throw BlendFirebaseException("Sesi login kedaluwarsa. Silakan login ulang.", 401)
+                        ?: throw BlendFirebaseException(context.getString(R.string.blend_err_session_expired), 401)
 
                     var code = BlendLink.generateCode()
                     // Avoid collision with any existing document
@@ -128,18 +135,21 @@ class BlendRepository
                 runCatching {
                     val session =
                         fandoFirebaseRepository.observeSession().first()
-                            ?: throw BlendFirebaseException("Silakan login ke akun Fando's Music terlebih dahulu", 401)
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_login_required), 401)
                     val code =
                         BlendLink.extractCode(rawCodeOrLink)
-                            ?: throw BlendFirebaseException("Kode atau link Blend tidak valid")
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_invalid_code_or_link))
                     val existing =
                         firebaseClient.getBlend(code)
-                            ?: throw BlendFirebaseException("Blend '$code' tidak ditemukan", 404)
+                            ?: throw BlendFirebaseException(
+                                context.getString(R.string.blend_err_code_not_found, code),
+                                404,
+                            )
 
                     val existingMember = existing.participants.firstOrNull { it.uid == session.uid }
                     if (existingMember == null && existing.participants.size >= BlendConstants.MAX_PARTICIPANTS) {
                         throw BlendFirebaseException(
-                            "Blend ini sudah penuh (maksimal ${BlendConstants.MAX_PARTICIPANTS} peserta).",
+                            context.getString(R.string.blend_err_blend_full, BlendConstants.MAX_PARTICIPANTS),
                         )
                     }
 
@@ -179,10 +189,10 @@ class BlendRepository
                 runCatching {
                     val normalized =
                         BlendLink.normalizeCode(code)
-                            ?: throw BlendFirebaseException("Kode Blend tidak valid")
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_invalid_code))
                     val existing =
                         firebaseClient.getBlend(normalized)
-                            ?: throw BlendFirebaseException("Blend tidak ditemukan", 404)
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_detail_not_found), 404)
                     val updated = refreshBlendInternal(existing, forceRegenerate = true)
                     upsertLocalCache(updated)
                     updated
@@ -194,10 +204,10 @@ class BlendRepository
                 runCatching {
                     val session =
                         fandoFirebaseRepository.observeSession().first()
-                            ?: throw BlendFirebaseException("Silakan login terlebih dahulu", 401)
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_login_required), 401)
                     val normalized =
                         BlendLink.normalizeCode(code)
-                            ?: throw BlendFirebaseException("Kode Blend tidak valid")
+                            ?: throw BlendFirebaseException(context.getString(R.string.blend_err_invalid_code))
                     val existing = firebaseClient.getBlend(normalized)
                     if (existing != null) {
                         val remaining = existing.participants.filterNot { it.uid == session.uid }

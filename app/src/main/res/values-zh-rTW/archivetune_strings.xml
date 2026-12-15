@@ -637,7 +637,7 @@
     <string name="import_search_local">搜尋本地</string>
     <string name="import_search_youtube">搜尋 YouTube</string>
     <string name="import_no_search_results">未找到符合的歌曲。</string>
-    <string name="import_matched_to">匹配至：%1$s — %2$s</string>
+    <string name="import_matched_to">匹配至：%1$s - %2$s</string>
     <string name="change_song_source">更改來源</string>
     <string name="change_song_source_desc">從本地或 Fando\'s Music 替換此播放清單條目。</string>
     <string name="replace_song">更換歌曲</string>

@@ -16,7 +16,7 @@ class NewsRepository
             listOf(
                 NewsItem(
                     id = "fando-blend-launch",
-                    title = "BARU: Fando's Music Blend — Gabungkan Selera Musik hingga 5 Teman!",
+                    title = "BARU: Fando's Music Blend - Gabungkan Selera Musik hingga 5 Teman!",
                     description = "Buat playlist otomatis yang diperbarui setiap hari, lengkap dengan Taste Match %, Generative Cover Art, Track Avatar Attribution, dan Blend Story yang bisa dibagikan.",
                     imageUrls = listOf("https://fandomusic.web.app/logo.png"),
                     important = true,
@@ -25,7 +25,7 @@ class NewsRepository
                 ),
                 NewsItem(
                     id = "fando-listen-together",
-                    title = "Listen Together Online & LAN — Dengar Musik Bareng Real-Time",
+                    title = "Listen Together Online & LAN - Dengar Musik Bareng Real-Time",
                     description = "Buat room dengan kode 6 huruf atau link undangan, lalu sinkronkan pemutaran lagu bersama teman lewat Cloud Online maupun jaringan Wi-Fi lokal.",
                     imageUrls = listOf("https://fandomusic.web.app/logo.png"),
                     important = true,
@@ -73,7 +73,7 @@ class NewsRepository
                     - **Hingga 5 Peserta:** Undang hingga 4 teman lewat kode 6 karakter atau link `fandomusic.web.app/blend`.
                     - **Taste Match Score:** Hitung persentase kecocokan selera musik kalian berdasarkan artis, lagu favorit, dan pola jam mendengarkan.
                     - **Generative Cover Art:** Setiap Blend memiliki sampul gradien & geometris unik yang dibuat khusus dari kombinasi peserta.
-                    - **Track Avatar Attribution:** Lihat avatar teman yang membawa setiap lagu di playlist — atau avatar bertumpuk untuk lagu favorit bersama.
+                    - **Track Avatar Attribution:** Lihat avatar teman yang membawa setiap lagu di playlist, atau avatar bertumpuk untuk lagu favorit bersama.
                     - **Blend Story yang Bisa Dibagikan:** Buka modal Story interaktif berisi Taste Match, Lagu Pemersatu, Artis Favorit Bersama, dan Listening Vibe, lalu bagikan sebagai gambar HD ke WhatsApp atau Instagram Story.
                     - **Pembaruan Harian Otomatis:** Daftar lagu Blend berputar otomatis setiap hari mengikuti lagu yang sedang sering kalian putar.
 

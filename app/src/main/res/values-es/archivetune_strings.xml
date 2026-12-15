@@ -645,7 +645,7 @@
     <string name="import_search_local">Buscar en el dispositivo</string>
     <string name="import_search_youtube">Buscar en YouTube</string>
     <string name="import_no_search_results">Sin coincidencias.</string>
-    <string name="import_matched_to">Coincide con: %1$s — %2$s</string>
+    <string name="import_matched_to">Coincide con: %1$s - %2$s</string>
     <string name="change_song_source">Cambiar la fuente</string>
     <string name="change_song_source_desc">Sustituir este tema de la lista de reproducción local o desde Fando\'s Music.</string>
     <string name="replace_song">Reemplazar canción</string>

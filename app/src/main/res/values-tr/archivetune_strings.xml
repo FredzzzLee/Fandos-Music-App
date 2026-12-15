@@ -361,7 +361,7 @@
     <string name="aod_customize_marquee_titles">Kayan Şarkı Başlıkları</string>
     <string name="aod_customize_marquee_titles_desc">Uzun şarkı başlıklarını kısaltmak yerine kaydır</string>
     <string name="aod_customize_minimal_locked_view">Minimal Kilitli Görünüm</string>
-    <string name="aod_customize_minimal_locked_view_desc">Kilitliyken yalnızca saati ve şarkı adını gösterir — albüm kapağını ve kontrolleri gizler</string>
+    <string name="aod_customize_minimal_locked_view_desc">Kilitliyken yalnızca saati ve şarkı adını gösterir - albüm kapağını ve kontrolleri gizler</string>
     <string name="aod_customize_touch_lock">Dokunma Kilidi Aktif</string>
     <string name="aod_customize_touch_lock_desc">Her zaman açık ekrana yanlışla dokunmayı engeller</string>
     <string name="aod_customize_show_clock">Dijital Saati Göster</string>
@@ -632,7 +632,7 @@
     <string name="import_search_local">Yerelde Ara</string>
     <string name="import_search_youtube">YouTube\'u Ara</string>
     <string name="import_no_search_results">Hiç eşlenen şarkı bulunamadı.</string>
-    <string name="import_matched_to">%1$s — %2$s şeklinde eşlendi</string>
+    <string name="import_matched_to">%1$s - %2$s şeklinde eşlendi</string>
     <string name="change_song_source">Kaynağı değiştir</string>
     <string name="change_song_source_desc">Bu çalma listesi girişini Yerel veya Fando\'s Music\'den değiştirin.</string>
     <string name="replace_song">Şarkıyı değiştir</string>

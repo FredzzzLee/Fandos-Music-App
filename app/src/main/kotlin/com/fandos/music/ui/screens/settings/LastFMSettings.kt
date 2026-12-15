@@ -285,7 +285,7 @@ private fun LastFmSettingsSuccess(
                 description =
                     when {
                         hasCustomCredentials -> stringResource(R.string.lastfm_api_credentials_custom)
-                        needsManualCredentials -> "Belum diatur — ketuk untuk memasukkan API Key & Secret Last.fm"
+                        needsManualCredentials -> "Belum diatur - ketuk untuk memasukkan API Key & Secret Last.fm"
                         else -> stringResource(R.string.lastfm_api_credentials_default)
                     },
                 icon = { Icon(painterResource(R.drawable.token), null) },

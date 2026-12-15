@@ -392,7 +392,7 @@ fun FandoListeningStatsScreen(
 
     val topArtists = remember(stats) { stats.topArtists(5) }
     val topSongs = remember(stats) { stats.topSongs(5) }
-    val topArtistName = topArtists.firstOrNull()?.first ?: "—"
+    val topArtistName = topArtists.firstOrNull()?.first ?: "-"
     val topArtistPlays = topArtists.firstOrNull()?.second ?: 0
     val topArtistImage = remember(stats, topArtistName) { stats.topArtistThumbnail(topArtistName) }
     val topSong = topSongs.firstOrNull()
@@ -1366,7 +1366,7 @@ private fun FandoSoundCapsuleView(
                                     Text(">", fontSize = 12.sp, color = Color.White.copy(alpha = 0.3f))
                                 }
                                 Text(
-                                    text = topArtistName ?: "—",
+                                    text = topArtistName ?: "-",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFF3B82F6),
@@ -1422,7 +1422,7 @@ private fun FandoSoundCapsuleView(
                                     Text(">", fontSize = 12.sp, color = Color.White.copy(alpha = 0.3f))
                                 }
                                 Text(
-                                    text = topSong?.title ?: "—",
+                                    text = topSong?.title ?: "-",
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFFEAB308),

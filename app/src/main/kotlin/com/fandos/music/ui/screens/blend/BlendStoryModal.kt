@@ -5,12 +5,11 @@
 
 package com.fandos.music.ui.screens.blend
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -50,6 +49,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,7 +58,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,12 +79,23 @@ import com.fandos.music.blend.BlendTrack
 import com.fandos.music.blend.BlendTrackReason
 import com.fandos.music.extensions.toMediaItem
 import com.fandos.music.playback.queues.ListQueue
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-private fun pickSlideTrack(
+internal fun chorusStartPositionMs(track: BlendTrack): Long {
+    val durationSec = track.duration
+    if (durationSec <= 0) return 45_000L
+    val durationMs = durationSec * 1000L
+    if (durationMs <= 30_000L) return (durationMs * 0.35f).toLong().coerceAtLeast(0L)
+    val maxStart = (durationMs - 25_000L).coerceAtLeast(30_000L)
+    return (durationMs * 0.38f).toLong().coerceIn(30_000L, maxStart)
+}
+
+internal fun pickStorySlideTrack(
     blend: BlendPlaylist,
     slide: BlendStorySlide,
 ): BlendTrack? {
@@ -137,13 +150,16 @@ fun BlendStoryDialog(
     val currentSlide = slides[currentIndex]
     val palette = remember(blend.coverSeed) { BlendArtPalettes.forSeed(blend.coverSeed) }
 
+    val context = LocalContext.current
     val playerConnection = LocalPlayerConnection.current
     val isPlaying by (playerConnection?.isPlaying ?: remember { kotlinx.coroutines.flow.MutableStateFlow(false) }).collectAsState()
     val currentMedia by (playerConnection?.mediaMetadata ?: remember { kotlinx.coroutines.flow.MutableStateFlow(null) }).collectAsState()
     var isMuted by remember { mutableStateOf(false) }
     var startedPreview by remember { mutableStateOf(false) }
 
-    val slideTrack = remember(blend.code, currentSlide) { pickSlideTrack(blend, currentSlide) }
+    val slideTracks = remember(blend.code) { slides.map { pickStorySlideTrack(blend, it) } }
+    val storyQueueTracks = remember(blend.code) { slideTracks.filterNotNull().distinctBy { it.id } }
+    val slideTrack = slideTracks[currentIndex]
     val isSlideTrackActive = slideTrack != null && currentMedia?.id == slideTrack.id
 
     fun handleDismiss() {
@@ -158,14 +174,33 @@ fun BlendStoryDialog(
         if (isMuted) return@LaunchedEffect
         val conn = playerConnection ?: return@LaunchedEffect
         if (currentMedia?.id == target.id && isPlaying) return@LaunchedEffect
+        val startPosMs = chorusStartPositionMs(target)
+        val queueIndex = storyQueueTracks.indexOfFirst { it.id == target.id }.coerceAtLeast(0)
+        // If this track is already loaded in the active story queue, seek directly without rebuilding the queue
+        val existingWindowIdx =
+            (0 until conn.player.mediaItemCount).firstOrNull { idx ->
+                conn.player.getMediaItemAt(idx).mediaId == target.id
+            }
         startedPreview = true
-        conn.playQueue(
-            ListQueue(
-                title = "${blend.title} • Story",
-                items = listOf(target.toMediaMetadata().toMediaItem()),
-                startIndex = 0,
-            ),
-        )
+        if (existingWindowIdx != null) {
+            conn.player.seekTo(existingWindowIdx, startPosMs)
+            conn.player.play()
+        } else {
+            val queueItems =
+                if (storyQueueTracks.isNotEmpty()) {
+                    storyQueueTracks.map { it.toMediaMetadata().toMediaItem() }
+                } else {
+                    listOf(target.toMediaMetadata().toMediaItem())
+                }
+            conn.playQueue(
+                ListQueue(
+                    title = "${blend.title} • Story",
+                    items = queueItems,
+                    startIndex = queueIndex.coerceIn(0, queueItems.lastIndex),
+                    position = startPosMs,
+                ),
+            )
+        }
     }
 
     Dialog(
@@ -279,7 +314,7 @@ fun BlendStoryDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "BLEND STORY",
+                            text = stringResource(R.string.blend_story_header),
                             color = Color.White.copy(alpha = 0.72f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
@@ -315,7 +350,10 @@ fun BlendStoryDialog(
                             ) {
                                 Icon(
                                     painter = painterResource(if (isMuted) R.drawable.volume_off else R.drawable.volume_up),
-                                    contentDescription = if (isMuted) "Nyalakan audio" else "Bisukan audio",
+                                    contentDescription =
+                                        stringResource(
+                                            if (isMuted) R.string.blend_story_unmute else R.string.blend_story_mute,
+                                        ),
                                     tint = if (isMuted) Color.White.copy(alpha = 0.7f) else palette.accent,
                                     modifier = Modifier.size(16.dp),
                                 )
@@ -335,7 +373,7 @@ fun BlendStoryDialog(
                         IconButton(onClick = ::handleDismiss) {
                             Icon(
                                 painter = painterResource(R.drawable.close),
-                                contentDescription = "Tutup",
+                                contentDescription = stringResource(R.string.blend_close),
                                 tint = Color.White,
                             )
                         }
@@ -367,9 +405,10 @@ fun BlendStoryDialog(
                                         startedPreview = true
                                         conn.playQueue(
                                             ListQueue(
-                                                title = "${blend.title} • Lagu Pemersatu",
+                                                title = "${blend.title} • ${context.getString(R.string.blend_story_anthem_queue_suffix)}",
                                                 items = listOf(anthem.toMediaMetadata().toMediaItem()),
                                                 startIndex = 0,
+                                                position = chorusStartPositionMs(anthem),
                                             ),
                                         )
                                     }
@@ -402,7 +441,7 @@ fun BlendStoryDialog(
                             color = Color.Black,
                         )
                         Spacer(modifier = Modifier.width(10.dp))
-                        Text("Menyiapkan gambar...", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.blend_story_preparing), fontWeight = FontWeight.Bold)
                     } else {
                         Icon(
                             painter = painterResource(R.drawable.share),
@@ -410,7 +449,7 @@ fun BlendStoryDialog(
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Bagikan Story Ini", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.blend_story_share_button), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -442,20 +481,20 @@ private fun TasteMatchSlideContent(
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = if (blend.isReady) "$animatedPct%" else "—",
+            text = if (blend.isReady) "$animatedPct%" else "-",
             color = Color.White,
             fontSize = 82.sp,
             fontWeight = FontWeight.Black,
         )
         Text(
-            text = "TASTE MATCH",
+            text = stringResource(R.string.blend_story_taste_match_label),
             color = accent,
             fontSize = 15.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 2.5.sp,
         )
         Text(
-            text = blend.insights.matchLabel.ifBlank { "Selera musik kalian menyatu!" },
+            text = blend.insights.matchLabel.ifBlank { stringResource(R.string.blend_story_taste_match_fallback) },
             color = Color.White.copy(alpha = 0.9f),
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
@@ -472,16 +511,28 @@ private fun SharedAnthemSlideContent(
     onTogglePlay: () -> Unit,
 ) {
     val anthem = blend.insights.sharedAnthem
-    val infiniteTransition = rememberInfiniteTransition(label = "vinylSpin")
-    val spinAngle by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
+    // Preserves the exact rotation angle when paused instead of snapping back to 0 degrees
+    val spinAngle = remember(anthem?.id) { Animatable(0f) }
+    LaunchedEffect(isPlaying, anthem?.id) {
+        if (isPlaying) {
+            var lastFrameTimeNanos = withFrameNanos { it }
+            while (isActive) {
+                val frameTimeNanos = withFrameNanos { it }
+                val deltaSec = (frameTimeNanos - lastFrameTimeNanos) / 1_000_000_000f
+                lastFrameTimeNanos = frameTimeNanos
+                val nextAngle = (spinAngle.value + deltaSec * 30f) % 360f
+                spinAngle.snapTo(nextAngle)
+            }
+        }
+    }
+    val discScale by animateFloatAsState(
+        targetValue = if (isPlaying) 1.03f else 0.97f,
         animationSpec =
-            infiniteRepeatable(
-                animation = tween(durationMillis = 12_000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart,
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow,
             ),
-        label = "vinylAngle",
+        label = "discPauseScale",
     )
 
     Column(
@@ -503,7 +554,7 @@ private fun SharedAnthemSlideContent(
             color = Color.White.copy(alpha = 0.14f),
         ) {
             Text(
-                text = "${blend.insights.tasteMatchPercent}% Taste Match",
+                text = stringResource(R.string.blend_story_taste_match_pill, blend.insights.tasteMatchPercent),
                 color = accent,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -530,12 +581,14 @@ private fun SharedAnthemSlideContent(
                             .fillMaxSize()
                             .clip(CircleShape)
                             .graphicsLayer {
-                                if (isPlaying) rotationZ = spinAngle
+                                scaleX = discScale
+                                scaleY = discScale
+                                rotationZ = spinAngle.value
                             }.background(Color.White.copy(alpha = 0.12f)),
                 )
             }
             Text(
-                text = "Lagu yang mempersatukan kalian adalah",
+                text = stringResource(R.string.blend_story_anthem_intro),
                 color = Color.White.copy(alpha = 0.78f),
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
@@ -573,13 +626,16 @@ private fun SharedAnthemSlideContent(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isPlaying) "Jeda Lagu" else "Putar Lagu Pemersatu",
+                    text =
+                        stringResource(
+                            if (isPlaying) R.string.blend_story_anthem_pause else R.string.blend_story_anthem_play,
+                        ),
                     fontWeight = FontWeight.ExtraBold,
                 )
             }
         } else {
             Text(
-                text = "Ajak temanmu bergabung agar lagu pemersatu kalian muncul di sini!",
+                text = stringResource(R.string.blend_story_anthem_invite_hint),
                 color = Color.White.copy(alpha = 0.85f),
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
@@ -594,6 +650,13 @@ private fun SharedArtistsSlideContent(
     accent: Color,
 ) {
     val artists = blend.insights.sharedArtists.take(5)
+    var revealed by remember(blend.code) { mutableStateOf(false) }
+    LaunchedEffect(blend.code) {
+        revealed = false
+        delay(60)
+        revealed = true
+    }
+
     Column(
         modifier =
             Modifier
@@ -601,25 +664,56 @@ private fun SharedArtistsSlideContent(
                 .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        val headerAlpha by animateFloatAsState(
+            targetValue = if (revealed) 1f else 0f,
+            animationSpec = tween(durationMillis = 360),
+            label = "artistsHeaderAlpha",
+        )
         Text(
-            text = "ARTIS FAVORIT BERSAMA",
+            text = stringResource(R.string.blend_story_artists_header),
             color = accent,
             fontSize = 13.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 2.sp,
+            modifier = Modifier.graphicsLayer { alpha = headerAlpha },
         )
         if (artists.isEmpty()) {
             Text(
-                text = "Belum ada irisan artis yang sama. Terus putar lagu favoritmu!",
+                text = stringResource(R.string.blend_story_artists_empty),
                 color = Color.White.copy(alpha = 0.85f),
                 fontSize = 18.sp,
             )
         } else {
             artists.forEachIndexed { idx, name ->
+                var itemVisible by remember(blend.code, idx) { mutableStateOf(false) }
+                LaunchedEffect(revealed, idx) {
+                    if (revealed) {
+                        delay(idx * 85L)
+                        itemVisible = true
+                    }
+                }
+                val itemProgress by animateFloatAsState(
+                    targetValue = if (itemVisible) 1f else 0f,
+                    animationSpec =
+                        spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessLow,
+                        ),
+                    label = "sharedArtistAnim_$idx",
+                )
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = Color.White.copy(alpha = 0.14f),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer {
+                                alpha = itemProgress.coerceIn(0f, 1f)
+                                val scale = 0.88f + 0.12f * itemProgress
+                                scaleX = scale
+                                scaleY = scale
+                                translationX = (1f - itemProgress) * 90f
+                            },
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
@@ -652,6 +746,13 @@ private fun ListeningVibeSlideContent(
     blend: BlendPlaylist,
     accent: Color,
 ) {
+    var revealed by remember(blend.code) { mutableStateOf(false) }
+    LaunchedEffect(blend.code) {
+        revealed = false
+        delay(60)
+        revealed = true
+    }
+
     Column(
         modifier =
             Modifier
@@ -659,19 +760,52 @@ private fun ListeningVibeSlideContent(
                 .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        val headerAlpha by animateFloatAsState(
+            targetValue = if (revealed) 1f else 0f,
+            animationSpec = tween(durationMillis = 360),
+            label = "vibeHeaderAlpha",
+        )
         Text(
-            text = "VIBE MENDENGARKAN KALIAN",
+            text = stringResource(R.string.blend_story_vibe_header),
             color = accent,
             fontSize = 13.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 2.sp,
+            modifier = Modifier.graphicsLayer { alpha = headerAlpha },
         )
-        blend.participants.forEach { p ->
+        blend.participants.forEachIndexed { idx, p ->
             val vibe = blend.insights.participantVibes[p.uid].orEmpty().ifBlank { "All-Day Listener" }
+            var cardVisible by remember(blend.code, p.uid) { mutableStateOf(false) }
+            LaunchedEffect(revealed, idx) {
+                if (revealed) {
+                    delay(idx * 95L)
+                    cardVisible = true
+                }
+            }
+            val cardProgress by animateFloatAsState(
+                targetValue = if (cardVisible) 1f else 0f,
+                animationSpec =
+                    spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessLow,
+                    ),
+                label = "vibeCardAnim_$idx",
+            )
+            val direction = if (idx % 2 == 0) -1f else 1f
             Surface(
                 shape = RoundedCornerShape(18.dp),
                 color = Color.White.copy(alpha = 0.14f),
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .graphicsLayer {
+                            alpha = cardProgress.coerceIn(0f, 1f)
+                            val scale = 0.86f + 0.14f * cardProgress
+                            scaleX = scale
+                            scaleY = scale
+                            translationX = (1f - cardProgress) * 110f * direction
+                            translationY = (1f - cardProgress) * 28f
+                        },
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),

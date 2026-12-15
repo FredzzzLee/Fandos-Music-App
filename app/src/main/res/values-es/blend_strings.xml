@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blend_title">Blend</string>
+    <string name="blend_subtitle">Combina gustos musicales (máx. %1$d personas)</string>
+    <string name="blend_back">Volver</string>
+    <string name="blend_refresh">Actualizar</string>
+    <string name="blend_close">Cerrar</string>
+    <string name="blend_cancel">Cancelar</string>
+    <string name="blend_copy">Copiar</string>
+    <string name="blend_retry">Reintentar</string>
+    <string name="blend_more_options">Más opciones</string>
+
+    <string name="blend_login_title">Inicia sesión para crear un Blend</string>
+    <string name="blend_login_desc">Inicia sesión con tu cuenta de Fando\'s Music para combinar gustos musicales, ver tu Taste Match y compartir Blend Stories con hasta %1$d amigos.</string>
+    <string name="blend_login_button">Iniciar sesión en Fando\'s Music</string>
+
+    <string name="blend_invite_friends_title">Invitar amigos</string>
+    <string name="blend_invite_friends_desc">Invita a tus amigos a crear un Blend, una playlist automática que combina sus gustos musicales.</string>
+    <string name="blend_invite_friends_note">Nota: Puedes invitar hasta %1$d personas. Los demás participantes verán tu foto de perfil y el nombre de tu cuenta.</string>
+    <string name="blend_invite_code_label">CÓDIGO DE INVITACIÓN: %1$s</string>
+    <string name="blend_invite_button">Invitar</string>
+    <string name="blend_share_link">Compartir enlace</string>
+    <string name="blend_copy_link">Copiar enlace</string>
+    <string name="blend_invite_share_chooser">Invitar a Blend</string>
+    <string name="blend_invite_share_text">¡Únete a mi Fando\'s Music Blend! (%1$d/%2$d participantes)\nCódigo: %3$s\n%4$s</string>
+
+    <string name="blend_preview_header">TU BLEND • %1$s</string>
+    <string name="blend_preview_loading">Cargando invitación de Blend…</string>
+    <string name="blend_preview_friend_fallback">Amigo</string>
+    <string name="blend_preview_participants_count">%1$d/%2$d participantes</string>
+    <string name="blend_preview_already_member">¡Ya estás en este Blend!</string>
+    <string name="blend_preview_full_title">Este Blend está lleno</string>
+    <string name="blend_preview_join_title">¡Únete a este Blend!</string>
+    <string name="blend_preview_desc">Descubre qué tan bien combinan sus gustos musicales, su vibra al escuchar y la canción que los une.</string>
+    <string name="blend_preview_note">Nota: Los participantes conectados verán tu foto de perfil y nombre de cuenta. Máximo %1$d participantes.</string>
+    <string name="blend_preview_open_story">Abrir Blend y Story</string>
+    <string name="blend_full_badge">Lleno (%1$d/%2$d)</string>
+    <string name="blend_join_button">Unirse</string>
+
+    <string name="blend_hero_title">Crear o unirse a un Blend</string>
+    <string name="blend_hero_desc">Una playlist automática que se actualiza cada día según los gustos musicales tuyos y de hasta %1$d amigos más.</string>
+    <string name="blend_create_button">Crear Blend</string>
+    <string name="blend_join_code_button">Unirse con código</string>
+
+    <string name="blend_pending_invites_header">Invitaciones esperando amigos (%1$d)</string>
+    <string name="blend_code_prefix">Código %1$s</string>
+    <string name="blend_waiting_single_member">1/%1$d participantes • Esperando amigos</string>
+    <string name="blend_your_blends_header">Tus Blends (%1$d)</string>
+    <string name="blend_empty_title">Aún no hay Blends</string>
+    <string name="blend_empty_desc">Crea un nuevo Blend y comparte el código con tus amigos, o ingresa un código de invitación.</string>
+
+    <string name="blend_join_dialog_title">Unirse a un Blend</string>
+    <string name="blend_join_dialog_desc">Ingresa un código de 6 caracteres o pega un enlace de invitación de Blend de tu amigo.</string>
+    <string name="blend_join_dialog_label">Código o enlace de Blend</string>
+    <string name="blend_join_dialog_placeholder">Ejemplo: A7K9M2</string>
+    <string name="blend_join_dialog_confirm">Ver invitación</string>
+
+    <string name="blend_card_stats">%1$d/%2$d • %3$d canciones</string>
+    <string name="blend_card_taste_match">%1$d%% Taste Match • %2$s</string>
+    <string name="blend_card_waiting">Código: %1$s • Esperando que se unan amigos</string>
+
+    <string name="blend_detail_refresh">Actualizar Blend</string>
+    <string name="blend_detail_copy_code">Copiar código (%1$s)</string>
+    <string name="blend_detail_leave">Salir del Blend</string>
+    <string name="blend_detail_not_found">Blend no encontrado</string>
+    <string name="blend_detail_participants_code">%1$d/%2$d participantes • Código %3$s</string>
+    <string name="blend_detail_invite_more_hint">¡Invita al menos a 1 amigo más (máx. %1$d personas) para calcular su Taste Match y mezclar sus canciones!</string>
+    <string name="blend_detail_play">Reproducir</string>
+    <string name="blend_detail_shuffle">Aleatorio</string>
+    <string name="blend_detail_story">Blend Story</string>
+    <string name="blend_detail_track_list">Lista de canciones (%1$d)</string>
+    <string name="blend_detail_updated">Actualizado %1$s</string>
+    <string name="blend_detail_leave_title">¿Salir del Blend?</string>
+    <string name="blend_detail_leave_message">Saldrás de \"%1$s\". La playlist se actualizará para los demás participantes.</string>
+    <string name="blend_detail_leave_confirm">Salir</string>
+    <string name="blend_badge_shared">En común</string>
+    <string name="blend_badge_same_artist">Mismo artista</string>
+
+    <string name="blend_story_header">BLEND STORY</string>
+    <string name="blend_story_unmute">Activar audio</string>
+    <string name="blend_story_mute">Silenciar audio</string>
+    <string name="blend_story_preparing">Preparando imagen…</string>
+    <string name="blend_story_share_button">Compartir esta Story</string>
+    <string name="blend_story_share_chooser">Compartir Blend Story</string>
+    <string name="blend_story_share_caption">¡Nuestro Taste Match es del %1$d%% en Fando\'s Music Blend! Únete: %2$s</string>
+    <string name="blend_story_taste_match_label">TASTE MATCH</string>
+    <string name="blend_story_taste_match_fallback">¡Sus gustos musicales encajan!</string>
+    <string name="blend_story_taste_match_pill">%1$d%% Taste Match</string>
+    <string name="blend_story_anthem_intro">La canción que los une es</string>
+    <string name="blend_story_anthem_header">SU HIMNO EN COMÚN</string>
+    <string name="blend_story_anthem_empty">Aún no hay himno en común</string>
+    <string name="blend_story_anthem_queue_suffix">Himno en común</string>
+    <string name="blend_story_anthem_pause">Pausar canción</string>
+    <string name="blend_story_anthem_play">Reproducir himno en común</string>
+    <string name="blend_story_anthem_invite_hint">¡Invita a tus amigos para que su himno en común aparezca aquí!</string>
+    <string name="blend_story_artists_header">ARTISTAS FAVORITOS EN COMÚN</string>
+    <string name="blend_story_artists_poster_header">ARTISTAS QUE AMBOS AMAN</string>
+    <string name="blend_story_artists_empty">Aún no hay artistas en común. ¡Sigan escuchando sus canciones favoritas!</string>
+    <string name="blend_story_artists_poster_empty">¡Sigan escuchando juntos para descubrir sus artistas favoritos en común!</string>
+    <string name="blend_story_vibe_header">SU VIBRA AL ESCUCHAR</string>
+    <string name="blend_story_poster_footer">Código Blend: %1$s  •  %2$d/%3$d participantes</string>
+
+    <string name="blend_msg_invite_not_found">Invitación de Blend no encontrada</string>
+    <string name="blend_msg_create_failed">No se pudo crear la invitación de Blend</string>
+    <string name="blend_msg_joined">¡Te uniste a %1$s!</string>
+    <string name="blend_msg_join_failed">No se pudo unir al Blend</string>
+    <string name="blend_msg_refreshed">¡Blend actualizado con los gustos musicales más recientes!</string>
+    <string name="blend_msg_refresh_failed">No se pudo actualizar el Blend</string>
+    <string name="blend_msg_left">Saliste del Blend.</string>
+    <string name="blend_msg_leave_failed">No se pudo salir del Blend</string>
+    <string name="blend_msg_export_failed">No se pudo exportar Blend Story</string>
+
+    <string name="blend_err_login_required">Inicia sesión en tu cuenta de Fando\'s Music primero</string>
+    <string name="blend_err_session_expired">La sesión expiró. Inicia sesión de nuevo.</string>
+    <string name="blend_err_invalid_code">Código de Blend no válido</string>
+    <string name="blend_err_invalid_code_or_link">Código o enlace de Blend no válido</string>
+    <string name="blend_err_code_not_found">No se encontró el Blend con código %1$s</string>
+    <string name="blend_err_blend_full">Este Blend ya está lleno (máximo %1$d participantes).</string>
+</resources>

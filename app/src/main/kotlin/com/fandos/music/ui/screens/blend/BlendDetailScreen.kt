@@ -62,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -116,7 +117,9 @@ fun BlendDetailScreen(
                             putExtra(Intent.EXTRA_TEXT, event.caption)
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                    context.startActivity(Intent.createChooser(shareIntent, "Bagikan Blend Story"))
+                    context.startActivity(
+                        Intent.createChooser(shareIntent, context.getString(R.string.blend_story_share_chooser)),
+                    )
                 }
                 else -> Unit
             }
@@ -133,14 +136,21 @@ fun BlendDetailScreen(
     fun shareInvite(target: BlendPlaylist) {
         val shareUrl = BlendLink.appShareUrl(target.code)
         val text =
-            "Yuk gabung ke Fando's Music Blend aku! (${target.participants.size}/${BlendConstants.MAX_PARTICIPANTS} peserta)\n" +
-                "Kode: ${target.code}\n$shareUrl"
+            context.getString(
+                R.string.blend_invite_share_text,
+                target.participants.size,
+                BlendConstants.MAX_PARTICIPANTS,
+                target.code,
+                shareUrl,
+            )
         val intent =
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             }
-        context.startActivity(Intent.createChooser(intent, "Undang ke Blend"))
+        context.startActivity(
+            Intent.createChooser(intent, context.getString(R.string.blend_invite_share_chooser)),
+        )
     }
 
     fun copyCode(target: BlendPlaylist) {
@@ -170,7 +180,7 @@ fun BlendDetailScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = blend?.title ?: "Blend",
+                        text = blend?.title ?: stringResource(R.string.blend_title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Bold,
@@ -180,7 +190,7 @@ fun BlendDetailScreen(
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = "Kembali",
+                            contentDescription = stringResource(R.string.blend_back),
                         )
                     }
                 },
@@ -192,14 +202,14 @@ fun BlendDetailScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.replay),
-                                contentDescription = "Perbarui Blend",
+                                contentDescription = stringResource(R.string.blend_detail_refresh),
                             )
                         }
                         Box {
                             IconButton(onClick = { showOverflowMenu = true }) {
                                 Icon(
                                     painter = painterResource(R.drawable.more_vert),
-                                    contentDescription = "Menu lainnya",
+                                    contentDescription = stringResource(R.string.blend_more_options),
                                 )
                             }
                             DropdownMenu(
@@ -207,7 +217,7 @@ fun BlendDetailScreen(
                                 onDismissRequest = { showOverflowMenu = false },
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("Salin Kode (${blend.code})") },
+                                    text = { Text(stringResource(R.string.blend_detail_copy_code, blend.code)) },
                                     leadingIcon = {
                                         Icon(painterResource(R.drawable.copy), contentDescription = null)
                                     },
@@ -217,7 +227,7 @@ fun BlendDetailScreen(
                                     },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Keluar dari Blend") },
+                                    text = { Text(stringResource(R.string.blend_detail_leave)) },
                                     leadingIcon = {
                                         Icon(painterResource(R.drawable.logout), contentDescription = null)
                                     },
@@ -251,11 +261,11 @@ fun BlendDetailScreen(
                         modifier = Modifier.padding(24.dp),
                     ) {
                         Text(
-                            text = uiState.errorMessage ?: "Blend tidak ditemukan",
+                            text = uiState.errorMessage ?: stringResource(R.string.blend_detail_not_found),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         Button(onClick = { viewModel.loadBlendDetail(code) }) {
-                            Text("Coba Lagi")
+                            Text(stringResource(R.string.blend_retry))
                         }
                     }
                 }
@@ -304,7 +314,13 @@ fun BlendDetailScreen(
                                 avatarSize = 30.dp,
                             )
                             Text(
-                                text = "${blend.participants.size}/${BlendConstants.MAX_PARTICIPANTS} peserta • Kode ${blend.code}",
+                                text =
+                                    stringResource(
+                                        R.string.blend_detail_participants_code,
+                                        blend.participants.size,
+                                        BlendConstants.MAX_PARTICIPANTS,
+                                        blend.code,
+                                    ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -316,7 +332,12 @@ fun BlendDetailScreen(
                                 color = MaterialTheme.colorScheme.secondaryContainer,
                             ) {
                                 Text(
-                                    text = "${blend.insights.tasteMatchPercent}% Taste Match • ${blend.insights.matchLabel}",
+                                    text =
+                                        stringResource(
+                                            R.string.blend_card_taste_match,
+                                            blend.insights.tasteMatchPercent,
+                                            blend.insights.matchLabel,
+                                        ),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -330,7 +351,7 @@ fun BlendDetailScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Text(
-                                    text = "Undang minimal 1 teman lagi (maks. ${BlendConstants.MAX_PARTICIPANTS} orang) untuk menghitung Taste Match dan mencampur lagu kalian!",
+                                    text = stringResource(R.string.blend_detail_invite_more_hint, BlendConstants.MAX_PARTICIPANTS),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(12.dp),
@@ -355,7 +376,7 @@ fun BlendDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Putar")
+                                Text(stringResource(R.string.blend_detail_play))
                             }
                             FilledTonalButton(
                                 onClick = { playTracks(blend, startIndex = 0, shuffled = true) },
@@ -369,7 +390,7 @@ fun BlendDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Acak")
+                                Text(stringResource(R.string.blend_detail_shuffle))
                             }
                         }
 
@@ -379,7 +400,30 @@ fun BlendDetailScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             FilledTonalButton(
-                                onClick = { showStory = true },
+                                onClick = {
+                                    // Kick off story audio queue immediately on tap at the chorus position
+                                    val firstTrack = pickStorySlideTrack(blend, com.fandos.music.blend.BlendStorySlide.TASTE_MATCH)
+                                    val storyTracks =
+                                        listOf(
+                                            com.fandos.music.blend.BlendStorySlide.TASTE_MATCH,
+                                            com.fandos.music.blend.BlendStorySlide.LISTENING_VIBE,
+                                            com.fandos.music.blend.BlendStorySlide.SHARED_ARTISTS,
+                                            com.fandos.music.blend.BlendStorySlide.SHARED_ANTHEM,
+                                        ).mapNotNull { pickStorySlideTrack(blend, it) }
+                                            .distinctBy { it.id }
+                                    if (firstTrack != null && storyTracks.isNotEmpty()) {
+                                        val startIdx = storyTracks.indexOfFirst { it.id == firstTrack.id }.coerceAtLeast(0)
+                                        playerConnection?.playQueue(
+                                            ListQueue(
+                                                title = "${blend.title} • Story",
+                                                items = storyTracks.map { it.toMediaMetadata().toMediaItem() },
+                                                startIndex = startIdx,
+                                                position = chorusStartPositionMs(firstTrack),
+                                            ),
+                                        )
+                                    }
+                                    showStory = true
+                                },
                                 shape = RoundedCornerShape(50),
                                 modifier = Modifier.weight(1f),
                             ) {
@@ -389,7 +433,7 @@ fun BlendDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Blend Story")
+                                Text(stringResource(R.string.blend_detail_story))
                             }
                             OutlinedButton(
                                 onClick = { shareInvite(blend) },
@@ -403,7 +447,18 @@ fun BlendDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(if (blend.isFull) "Penuh (${BlendConstants.MAX_PARTICIPANTS}/${BlendConstants.MAX_PARTICIPANTS})" else "Undang")
+                                Text(
+                                    text =
+                                        if (blend.isFull) {
+                                            stringResource(
+                                                R.string.blend_full_badge,
+                                                BlendConstants.MAX_PARTICIPANTS,
+                                                BlendConstants.MAX_PARTICIPANTS,
+                                            )
+                                        } else {
+                                            stringResource(R.string.blend_invite_button)
+                                        },
+                                )
                             }
                         }
                     }
@@ -420,12 +475,12 @@ fun BlendDetailScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Daftar Lagu (${blend.tracks.size})",
+                            text = stringResource(R.string.blend_detail_track_list, blend.tracks.size),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "Diperbarui ${blend.lastGeneratedDate}",
+                            text = stringResource(R.string.blend_detail_updated, blend.lastGeneratedDate),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -461,9 +516,9 @@ fun BlendDetailScreen(
     if (showLeaveConfirm && blend != null) {
         AlertDialog(
             onDismissRequest = { showLeaveConfirm = false },
-            title = { Text("Keluar dari Blend?") },
+            title = { Text(stringResource(R.string.blend_detail_leave_title)) },
             text = {
-                Text("Kamu akan keluar dari \"${blend.title}\". Daftar lagu akan diperbarui untuk peserta yang tersisa.")
+                Text(stringResource(R.string.blend_detail_leave_message, blend.title))
             },
             confirmButton = {
                 Button(
@@ -472,12 +527,12 @@ fun BlendDetailScreen(
                         viewModel.leaveBlend(blend.code)
                     },
                 ) {
-                    Text("Keluar")
+                    Text(stringResource(R.string.blend_detail_leave_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showLeaveConfirm = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.blend_cancel))
                 }
             },
         )
@@ -535,8 +590,8 @@ private fun BlendTrackRow(
                 )
                 val badgeText =
                     when (track.reason) {
-                        BlendTrackReason.SHARED_FAVORITE -> "Bersama"
-                        BlendTrackReason.SHARED_ARTIST -> "Artis Sama"
+                        BlendTrackReason.SHARED_FAVORITE -> stringResource(R.string.blend_badge_shared)
+                        BlendTrackReason.SHARED_ARTIST -> stringResource(R.string.blend_badge_same_artist)
                         BlendTrackReason.SIGNATURE -> null
                     }
                 if (badgeText != null) {
